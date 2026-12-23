@@ -4,10 +4,10 @@
 
 | Module | Code | Requirement IDs | Test case IDs |
 |---|---|---|---|
-| Product Search | PS | REQ01–REQ05 | TC01–TC10 |
-| Product Details | PD | REQ06–REQ10 | TC11–TC20 |
-| Product Filtering and Sorting | FS | REQ11–REQ15 | TC21–TC30 |
-| Shopping Cart | SC | REQ16–REQ20 | TC31–TC40 |
+| Product Search | PS | REQ01–REQ10 | TC01–TC10 |
+| Product Details | PD | REQ11–REQ20 | TC11–TC20 |
+| Product Filtering and Sorting | FS | REQ21–REQ30 | TC21–TC30 |
+| Shopping Cart | SC | REQ31–REQ40 | TC31–TC40 |
 
 Each member contributes at least 2 requirements. Unused IDs stay unused; do not
 renumber after execution has started.
