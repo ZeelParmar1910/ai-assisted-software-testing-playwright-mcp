@@ -1,0 +1,489 @@
+ ▐▛███▛█   Claude Code v2.1.353
+▝▜██████▀  Opus 5.5 · Claude Pro
+ ▝▝   ▝▝   ~\sqa-project
+
+  [✻] [✻] [✻] · Share Claude Code and earn $10 in usage credits · /passes
+
+> Read the file prompts/P03_siddhu_ready.md and follow the instructions in it   
+  exactly.                                                                      
+
+  Read 1 file, called playwright 2 times (ctrl+o to expand)
+
+● The site loaded with page 1 showing 9 product cards and no sort or filters
+  applied. I'm moving on to TC21, selecting "Name (A - Z)" and checking that the
+  names come out in A→Z order. · summary
+
+  Called playwright, did not run 1 other call (ctrl+o to expand)
+  ⎿  playwright - Wait for (MCP)(time: 2)
+  ⎿  1 action not run · auto mode's check had no usable answer
+
+∷ API Error: Connection lost mid-response. The response above may be 
+  incomplete.
+
+  Called playwright 2 times (ctrl+o to expand)
+
+● The A→Z sort is showing the cards in reverse order, so this test is a fail.
+  I'm taking a screenshot next. · summary
+
+  Searched for 1 pattern, read 1 file, called playwright (ctrl+o to expand)
+
+● The screenshot shows the sort dropdown on "Name (A - Z)" with the cards
+  running W→O, so TC21 fails. Next I'll write up TC22, the descending name sort.
+  · summary
+
+  Called playwright 2 times (ctrl+o to expand)
+
+● The page is back to its default state: no sort selected, nothing ticked, and
+  the default product order. Selecting Z→A.
+
+  Called playwright 3 times (ctrl+o to expand)
+
+● The Z→A sort came out reversed: it lists A→Z order, and the test failed. 
+  · summary
+
+  Called playwright (ctrl+o to expand)
+
+● I'm checking that the price sort runs ascending, with the cheapest card first.
+  · summary
+
+  Called playwright 5 times (ctrl+o to expand)
+
+● Low→High sort shows prices going down: $125.23, $119.24, $100.79, $80.19,
+  $73.59, $66.54, $58.48, $48.41, $46.50. Fail.
+
+  Called playwright (ctrl+o to expand)
+
+● The test case TC24 sorts by price, descending: I'll select "Price (High -
+  Low)" after reload, record the prices, and check they never rise and the top
+  card is the most expensive. · summary
+
+  Called playwright 5 times (ctrl+o to expand)
+
+● High→Low sort shows prices going up: $4.92, $9.17, $11.14, $11.48, $12.01,
+  $12.18, $12.58, $13.41, $13.96. Fail.
+
+  Called playwright (ctrl+o to expand)
+
+● The accessibility tree doesn't expose which CO₂ letter is highlighted, so I'll
+  read the letters from screenshots after selecting each sort order. · summary
+
+  Read 1 file, called playwright 5 times (ctrl+o to expand)
+
+● Sorting by Best First gives letters E,E,E,D,D,D,D,D,D, which is worst first
+  rather than A→E, so I'm selecting Worst First next. · summary
+
+  Read 1 file, called playwright 3 times (ctrl+o to expand)
+
+● The sort runs ascending rather than E to A, and the two CO₂ options are
+  swapped, so TC25 fails since no card on page 1 shows an A. Next I'll test
+  TC26, filtering by Hammer and then by Hammer plus Pliers. · summary
+
+  Called playwright 2 times (ctrl+o to expand)
+
+● The category list has not loaded yet. Waiting for it.
+
+  Called playwright 5 times (ctrl+o to expand)
+
+● With Hammer ticked, 7 hammer cards now show, including Claw Hammer variants,
+  Thor Hammer, Sledgehammer and Court Hammer. Ticking Pliers is next. · summary
+
+  Called playwright 3 times (ctrl+o to expand)
+
+● Page 1 shows the 7 hammers plus Combination Pliers and Pliers, and there is a
+  page 2. Step 5 asks for all product names, so I'll check page 2 as well.
+
+  Called playwright 4 times (ctrl+o to expand)
+
+● Page 2 lists Long Nose Pliers, Bolt Cutters and Slip Joint Pliers, and Bolt
+  Cutters is the only one without "pliers" or "hammer" in its name. Next I'll
+  screenshot this and open its product page to check the category. · summary
+
+  Called playwright 3 times (ctrl+o to expand)
+
+● TC26 passed: the product page shows Bolt Cutters under "Pliers," with only
+  hammer and pliers items. I'm now on TC27, the eco-friendly filter, starting
+  with a baseline of page 1. · summary
+
+  Called playwright 3 times (ctrl+o to expand)
+● The baseline for page 1 lists nine items, all of which carry the ECO badge, so
+  there's no non-ECO card on it. I'm ticking the checkbox now. · summary
+
+  Called playwright 3 times (ctrl+o to expand)
+
+● All nine cards still show ECO and their refs changed, so the grid reloaded.
+  Since the baseline had no non-ECO cards, the "removed" check passes trivially,
+  so I'm marking TC27 as Pass with that caveat. · summary
+
+  Called playwright (ctrl+o to expand)
+
+● Test TC28 covers a price range of 10 to 20 with inclusive edges, and I'll
+  check that the labels and every price fall within $10.00–$20.00. · summary
+
+  Called playwright 2 times (ctrl+o to expand)
+
+● No coordinate-based mouse tool is loaded, so I'm loading the Playwright
+  code-runner to drive page.mouse for the drag. That's only for the interaction;
+  I won't use it to judge the result. · summary
+
+● Dragging the min handle from its centre (x≈61) towards the position for value
+  10 (x≈69).
+
+  Called playwright 2 times (ctrl+o to expand)
+
+● The min label reads exactly 10, so no fine-tuning is needed. Now the max
+  handle goes from x≈152 towards value 20 (x≈78).
+
+  Called playwright 2 times (ctrl+o to expand)
+
+● Both labels are set: 10 and 20 (combined label "10 - 20"). Waiting for the
+  grid to reload, then reading the prices.
+
+  Called playwright 2 times (ctrl+o to expand)
+
+● The grid looks unchanged: same element refs as at page load, 3 pages, and it
+  still shows Bolt Cutters $48.41 and Slip Joint Pliers $9.17. I'll give it a
+  longer wait before judging.
+
+  Read 1 file, called playwright 2 times (ctrl+o to expand)
+
+● The grid still shows Bolt Cutters at $48.41 and Slip Joint Pliers at $9.17
+  under the "10 - 20" label, so TC28 fails. Next I'll move on to TC29, the
+  category filter with sort. · summary
+
+  Called playwright 3 times (ctrl+o to expand)
+
+● The baseline is 9 cards on page 1, and the defaults are confirmed (slider at
+  1/100, nothing ticked, sort blank). Ticking Hammer now.
+
+  Called playwright 5 times (ctrl+o to expand)
+
+● With Hammer and High→Low selected, seven hammers now show, priced from $11.14
+  up to $20.14. I'm taking an interim screenshot before unticking the next
+  filter. · summary
+
+  Called playwright 4 times (ctrl+o to expand)
+
+● After unticking Hammer, page 1 shows 9 cards, the same as the baseline, so
+  step 7 passes, but step 5's price order was wrong, so TC29 is marked as Fail. 
+  · summary
+
+  Called playwright (ctrl+o to expand)
+
+● I'm writing up TC30, the test for filters that match no products: set min
+  handle 0 and max handle 1, then confirm the empty-result message. · summary
+
+  Called playwright 3 times (ctrl+o to expand)
+
+● The defaults are confirmed and the layout matches TC28. Dragging the min
+  handle left to the track start (value 0).
+
+  Called playwright 2 times (ctrl+o to expand)
+
+● The min label shows 0. Now the max handle goes from x≈152 towards value 1
+  (x≈61).
+
+  Called playwright 2 times (ctrl+o to expand)
+
+● The max label shows 2. Fine-tuning with one ArrowLeft press, since the max
+  handle is focused.
+
+  Called playwright 2 times (ctrl+o to expand)
+
+● The labels now read "0 - 1". Waiting for the grid.
+
+  Called playwright 2 times (ctrl+o to expand)
+
+● The grid did reload (new refs, starting at f18e319), but it still shows the
+  same 9 products, all priced well above $1 ($9.17–$48.41). No "no products
+  found" message appears. TC30 = Fail.
+
+  Searched for 1 pattern, called playwright (ctrl+o to expand)
+
+● I ran all 10 tests (TC21–TC30): 8 failed, 2 passed, 0 blocked. The site loaded
+  with the page title "Practice Software Testing - Toolshop - v5.0 with bugs".
+  Before each test I reloaded the home page and checked that the sort was blank,
+  nothing was ticked and the slider read 1–100.
+
+  A) Test Execution Log
+
+  Test ID: TC21
+  Expected Result: Names A→Z
+  Actual Result: With "Name (A - Z)" selected, page 1 runs Z→A: Wood Saw, Thor
+    Hammer, Slip Joint Pliers, Sledgehammer, Sheet Sander, Random Orbit
+    Sander, Pliers, Phillips Screwdriver, Open-end Spanners (Set)
+  Status: Fail
+  MCP Evidence: navigate, snapshot, select_option, wait_for, find,
+    take_screenshot
+  Screenshot: TC21_fail_2026-12-21_siddhu.png
+  ────────────────────────────────────────
+  Test ID: TC22
+  Expected Result: Names Z→A
+  Actual Result: With "Name (Z - A)" selected, page 1 runs A→Z: Adjustable
+    Wrench, Angled Spanner, Belt Sander, Bolt Cutters, Circular Saw, Claw
+    Hammer, Claw Hammer with Fiberglass Handle, Claw Hammer with Shock
+    Reduction Grip, Combination Pliers
+  Status: Fail
+  MCP Evidence: navigate, find, select_option, wait_for, take_screenshot
+  Screenshot: TC22_fail_2026-12-21_siddhu.png
+  ────────────────────────────────────────
+  Test ID: TC23
+  Expected Result: Prices ascending, lowest first
+  Actual Result: Prices go down: $125.23, $119.24, $100.79, $80.19, $73.59,
+    $66.54, $58.48, $48.41, $46.50
+  Status: Fail
+  MCP Evidence: navigate, find, select_option, wait_for, take_screenshot
+  Screenshot: TC23_fail_2026-12-21_siddhu.png
+  ────────────────────────────────────────
+  Test ID: TC24
+  Expected Result: Prices descending, highest first
+  Actual Result: Prices go up: $4.92, $9.17, $11.14, $11.48, $12.01, $12.18,
+    $12.58, $13.41, $13.96
+  Status: Fail
+  MCP Evidence: navigate, find, select_option, wait_for, take_screenshot
+  Screenshot: TC24_fail_2026-12-21_siddhu.png
+  ────────────────────────────────────────
+  Test ID: TC25
+  Expected Result: Best First A→E; Worst First E→A
+  Actual Result: Best First shows E, E, E, D, D, D, D, D, D. Worst First shows
+    B, B, B, B, B, C, C, D, D. The two options are swapped.
+  Status: Fail
+  MCP Evidence: navigate, find, select_option, wait_for, take_screenshot
+  Screenshot: TC25_step3_best_first_…png, TC25_fail_2026-12-21_siddhu.png
+  ────────────────────────────────────────
+  Test ID: TC26
+  Expected Result: Hammer only, then Hammer + Pliers only
+  Actual Result: Hammer: 7 hammers. Hammer + Pliers: the 7 hammers plus
+    Combination Pliers, Pliers, Long Nose Pliers, Bolt Cutters, Slip Joint
+    Pliers (Bolt Cutters' product page shows category "Pliers"). Nothing from
+    other categories.
+  Status: Pass
+  MCP Evidence: navigate, wait_for, find, click, take_screenshot
+  Screenshot: TC26_step5_page1_…png, TC26_pass_2026-12-21_siddhu.png
+  ────────────────────────────────────────
+  Test ID: TC27
+  Expected Result: All cards have ECO; the cards without ECO from the baseline
+    are gone
+  Actual Result: The baseline already had all 9 cards with ECO. After ticking
+    the box the grid reloaded and all 9 still have ECO.
+  Status: Pass (weak; see C)
+  MCP Evidence: navigate, wait_for, find, click, take_screenshot
+  Screenshot: TC27_pass_2026-12-21_siddhu.png
+  ────────────────────────────────────────
+  Test ID: TC28
+  Expected Result: Labels 10 and 20; all prices from $10 to $20
+  Actual Result: Labels show "10 - 20", but the grid did not change. It still
+    shows Bolt Cutters $48.41, Slip Joint Pliers $9.17, and 3 pages.
+  Status: Fail
+  MCP Evidence: navigate, snapshot, run_code_unsafe (mouse drag), wait_for,
+    find, take_screenshot
+  Screenshot: TC28_fail_2026-12-21_siddhu.png
+  ────────────────────────────────────────
+  Test ID: TC29
+  Expected Result: Only hammers, prices descending; after unticking, other
+    categories return and count = baseline
+  Actual Result: Only hammers shown, but prices go up ($11.14 → $20.14). After
+    unticking, 9 cards from mixed categories, equal to the baseline of 9.
+  Status: Fail
+  MCP Evidence: navigate, wait_for, find, click, select_option,
+    take_screenshot
+  Screenshot: TC29_step5_…png, TC29_fail_2026-12-21_siddhu.png
+  ────────────────────────────────────────
+  Test ID: TC30
+  Expected Result: No cards and a "no products found" message
+  Actual Result: Labels show "0 - 1". The grid reloaded but still shows 9
+    products priced $9.17–$48.41. No message.
+  Status: Fail
+  MCP Evidence: navigate, wait_for, snapshot, run_code_unsafe (mouse drag),
+    press_key, find, take_screenshot
+  Screenshot: TC30_fail_2026-12-21_siddhu.png
+
+  B) Summary
+
+  Total: 10 · Passed: 2 · Failed: 8 · Blocked: 0
+
+  C) Discrepancies to investigate
+
+  1. Each sort option sorts the wrong way (TC21–TC25, TC29). Name A–Z sorts Z→A,
+     Name Z–A sorts A→Z, Price Low–High sorts high→low, Price High–Low sorts
+     low→high, and the two CO₂ options are swapped. This looks like one bug that
+     flips the sort direction for every option.
+  2. The price slider does not filter (TC28, TC30). The labels update correctly,
+     but products outside the range stay on screen: $9.17 and $48.41 for 10–20,
+     and every product for 0–1. In TC30 the grid reloaded without changing, and
+     in TC28 it did not reload at all.
+  3. No empty-result message could be checked (TC30). Products were always
+     shown, so it is still unknown whether a "no products found" message exists.
+  4. Default prices go past the slider's maximum. In TC23, with the default
+     1–100 range, cards priced $125.23 and $119.24 were shown. This fits with
+     item 2.
+  5. TC27 needs a better baseline. Every card on default page 1 already has ECO,
+     so the "removed" check passed trivially. Re-run it with a baseline that
+     includes cards without ECO, for example Wood Saw or Phillips Screwdriver,
+     which appear on other sorted views.
+  6. CO₂ letters change between page loads. Wood Saw showed B in TC21 and TC25.
+     Most eco cards showed D in TC25, but D or E in TC21. On the default page in
+     TC28 every card showed D. Worth checking whether the ratings are stable.
+  7. Sidebar label typos: "Sorth" (Sort), "Serch" (Search) and "Contakt"
+     (Contact). The "Home" link also points to #/contact. These are outside this
+     module but were visible during the run.
+  8. The browser console logged 4 errors on every page load. I did not look into
+     them.
+
+  Deviations from the test steps
+
+  - Slider handling (TC28, TC30): No point-and-drag mouse tool was available, so
+    I dragged the handles with real mouse movements through Playwright's
+    code-runner tool (browser_run_code_unsafe). I used it only to move the
+    mouse; every result was read from the page. TC28 needed no arrow-key
+    fine-tuning. TC30 needed one ArrowLeft press on the max handle (2 → 1).
+  - Extra screenshots: I saved intermediate shots for TC25, TC26 and TC29
+    alongside the required ones. All 13 files are in
+    C:\Users\Vighnajit\sqa-project\evidence\.
+  - TC26: I opened the Bolt Cutters product page to see its category, because
+    its name does not show it.
+
+✻ Baked for 8m 53s · done 7:00 PM
+
+> Save your previous answer exactly as written, without any changes, to         
+  logs/execution_log_siddhu_raw.md                                              
+
+● Write(logs\execution_log_siddhu_raw.md)  ⎿  Wrote 34 lines to logs\execution_log_siddhu_raw.md
+      1 I ran all 10 tests (TC21–TC30): **8 failed, 2 passed, 0 blocked**
+        . The site loaded with the page title "Practice Software Testing
+        - Toolshop - v5.0 with bugs". Before each test I reloaded the hom
+        e page and checked that the sort was blank, nothing was ticked an
+        d the slider read 1–100.
+      2 
+      3 ## A) Test Execution Log
+      4 
+      5 | Test ID | Expected Result | Actual Result | Status | MCP Eviden
+        ce | Screenshot |
+     … +29 lines (ctrl+o to expand)
+
+● I saved my previous answer word for word to
+  C:\Users\Vighnajit\sqa-project\logs\execution_log_siddhu_raw.md. The only
+  addition is a line break at the end of the file.
+
+✻ Cooked for 20s · done 7:02 PM
+
+> Re-run TC27 only, with a corrected baseline. The first run could not prove    
+  anything because every card on the default page already had the ECO badge,    
+  and "Pass (weak)" is not an allowed status. Follow exactly the same strict    
+  rules as before: Playwright MCP only, judge only what the page shows, and the 
+  status must be exactly Pass, Fail or Blocked.                                 
+                                                                                
+  Corrected TC27 (REQ27):                                                       
+  Preconditions: CP (fresh full page load, nothing ticked, sort blank, slider   
+  1-100).                                                                       
+  Steps:                                                                        
+  1. Open the URL.                                                              
+  2. Under "By category:", tick "Screwdriver".                                  
+  3. Wait for the reload. Write down every product shown and note which cards   
+  have NO green "ECO" badge. Take a screenshot named                            
+  TC27_baseline_2026-12-21_siddhu_rerun.png. If every card has the ECO badge,   
+  untick "Screwdriver", tick "Hand Saw" instead and repeat this step. If there  
+  is still no card without the badge, mark the test Blocked and explain why.    
+  4. Tick "Show only eco-friendly products".                                    
+  5. Wait for the reload. Write down every product shown and its badge.         
+     Test data: Category "Screwdriver" (or "Hand Saw"); eco checkbox ticked.    
+     Expected result: The products without the ECO badge noted in step 3 are no 
+  longer shown, and every card shown has the ECO badge.                         
+                                                                                
+  Save the result screenshot in the evidence folder as                          
+  TC27_{status}_2026-12-21_siddhu_rerun.png. Then output one row in the same    
+  Test Execution Log format and state clearly that this row replaces the        
+  earlier TC27 row.                                                             
+
+● TC27 (re-run): Show only eco-friendly products, with a corrected baseline
+
+  - Preconditions: CP (fresh full load, nothing ticked, sort blank, slider
+    1–100)
+  - Steps: Tick "Screwdriver" (or "Hand Saw" as the fallback), record the cards
+    that have no ECO badge, take the baseline screenshot, tick "Show only
+    eco-friendly products", then record every card shown
+  - Expected: The cards without ECO from the baseline are gone, and every card
+    shown has ECO
+
+  Called playwright 4 times (ctrl+o to expand)
+
+● The preconditions are confirmed: sort blank, nothing ticked, slider at 1/100.
+  Ticking "Screwdriver".
+
+  Called playwright 3 times (ctrl+o to expand)
+
+● The baseline with Screwdriver ticked shows 2 cards, Phillips Screwdriver $4.92
+  and Mini Screwdriver $13.96, with no "ECO" in either name. I'm taking a
+  baseline screenshot to confirm it visually. · summary
+
+  Read 1 file, called playwright (ctrl+o to expand)
+
+● The screenshot confirms that both cards have no green ECO badge. The baseline
+  is valid, so the Hand Saw fallback is not needed. Ticking the eco checkbox
+  (Screwdriver stays ticked).
+
+  Called playwright 3 times (ctrl+o to expand)
+
+● The grid reloaded with new refs, but both non-ECO items still lack the ECO
+  badge. I'm saving a screenshot of the result now. · summary
+
+  Read 1 file, called playwright (ctrl+o to expand)
+
+● The re-run of TC27 failed: the eco-friendly filter does not hide products that
+  lack the ECO badge.
+
+  With "Screwdriver" ticked, the page showed two cards, Phillips Screwdriver
+  ($4.92) and Mini Screwdriver ($13.96), and neither has the green ECO badge.
+  That made a valid baseline, so I did not need the Hand Saw fallback. After I
+  ticked "Show only eco-friendly products", the grid reloaded but still showed
+  both cards, still without the badge. There was no "no products" message
+  either.
+
+  This row replaces the earlier TC27 row (the "Pass (weak)" one) in the Test 
+  Execution Log:
+
+  Test ID: TC27
+  Expected Result: The products without the ECO badge noted in step 3 are no
+    longer shown, and every card shown has the ECO badge.
+  Actual Result: Step 3 (Screwdriver ticked, sort blank, slider 1–100): 2
+    cards, Phillips Screwdriver $4.92 (no ECO) and Mini Screwdriver $13.96 (no
+    ECO). Steps 4–5 (eco checkbox ticked): the grid reloaded and still shows
+    Phillips Screwdriver $4.92 (no ECO) and Mini Screwdriver $13.96 (no ECO).
+    Neither card was removed, no card has the ECO badge, and no "no products"
+    message appears.
+  Status: Fail
+  MCP Evidence: browser_navigate, browser_wait_for, browser_find,
+    browser_click, browser_take_screenshot
+  Screenshot: TC27_baseline_2026-12-21_siddhu_rerun.png,
+    TC27_fail_2026-12-21_siddhu_rerun.png
+
+  With this row, the summary is Total 10 · Passed 1 · Failed 9 · Blocked 0. TC26
+  is now the only pass.
+
+  Both screenshots are in C:\Users\Vighnajit\sqa-project\evidence\. The earlier
+  TC27_pass_2026-12-21_siddhu.png is still there, and
+  logs/execution_log_siddhu_raw.md still has the old TC27 row and summary.
+
+✻ Brewed for 36s · done 7:03 PM
+
+> Save your previous answer exactly as written, without any changes, to         
+  logs/execution_log_siddhu_TC27_rerun.md                                       
+
+● Write(logs\execution_log_siddhu_TC27_rerun.md)
+  ⎿  Wrote 13 lines to logs\execution_log_siddhu_TC27_rerun.md
+      1 The re-run of TC27 **failed**: the eco-friendly filter does not h
+        ide products that lack the ECO badge.
+      2 
+      3 With "Screwdriver" ticked, the page showed two cards, Phillips Sc
+        rewdriver ($4.92) and Mini Screwdriver ($13.96), and neither has
+        the green ECO badge. That made a valid baseline, so I did not nee
+        d the Hand Saw fallback. After I ticked "Show only eco-friendly p
+        roducts", the grid reloaded but still showed both cards, still wi
+        thout the badge. There was no "no products" message either.
+      4 
+     … +9 lines (ctrl+o to expand)
+
+● I saved my previous answer word for word to
+  C:\Users\Vighnajit\sqa-project\logs\execution_log_siddhu_TC27_rerun.md. The
+  only addition is a line break at the end of the file.
+
+✻ Worked for 7s · done 7:06 PM
