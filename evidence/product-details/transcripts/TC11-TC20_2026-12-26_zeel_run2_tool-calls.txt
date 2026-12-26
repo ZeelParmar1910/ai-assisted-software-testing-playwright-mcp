@@ -1,0 +1,3424 @@
+PRODUCT DETAILS, TC11-TC20, RUN 2: FULL TOOL CALL TRANSCRIPT
+Date: 2026-12-26 | Tester: Zeel | Claude Code 2.1.357 | Model: claude-opus-5-6
+Prompt: prompts/PD_P03_used_zeel.md
+Source: the session file that Claude Code saved on Zeel's laptop. Converted by a script.
+Content: every message and all 174 tool calls (162 of them Playwright) with inputs and results.
+Left out: internal technical entries and Claude's private reasoning. 6 long results are shortened and marked.
+Times are UTC (Berlin time minus 1 hour).
+
+[17:05:17 UTC] ZEEL:
+Read the file PD_P03_used_zeel.md in this folder and follow it exactly. Start with TC11.
+
+
+[17:05:18 UTC] TOOL CALL #1  Read
+  input: {"file_path": "C:\\Users\\ADMIN\\sqa-clean\\PD_P03_used_zeel.md"}
+[17:05:18 UTC] RESULT of #1
+  1	**Role:** You are an AI-assisted Software QA Engineer executing tests in a real browser.
+  2	
+  3	**Task:** Execute the test cases below on https://with-bugs.practicesoftwaretesting.com/
+  4	using Playwright MCP tools, sequentially, beginning with TC11.
+  5	
+  6	**Scope:** Only the Product Details module and only the listed test cases.
+  7	
+  8	**Constraints:**
+  9	- Confirm the site has loaded before starting.
+  10	- Execute one test case at a time. Before each, state the test case ID,
+  11	  preconditions, steps and expected result.
+  12	- Interact with the actual website through Playwright MCP tools. Do not simulate
+  13	  interactions or invent observations.
+  14	- After each test, record the actual result and classify it as Pass, Fail or Blocked.
+  15	- Take a screenshot for every failed test and a relevant screenshot for the others.
+  16	- If a test cannot be executed, explain why and mark it Blocked. Never mark Pass
+  17	  without evidence.
+  18	- Do not skip a test silently. Do not register accounts, check out, or perform
+  19	  destructive operations.
+  20	
+  21	**Expected output:** After each test: Test ID, Expected Result, Actual Result, Status,
+  22	MCP tool calls used, screenshot file name. At the end: a Test Execution Report and
+  23	a list of discrepancies that need further investigation.
+  24	
+  25	**Test cases:**
+  26	**Common precondition(CP):** New browser session, home page https://with-bugs.practicesoftwaretesting.com/ fully loaded, signed out, no cart icon visible in the menu.
+  27	
+  28	| Test Case ID | Req ID | Test Scenario | Technique | Preconditions | Test Steps | Test Data | Expected Result |
+  29	|---|---|---|---|---|---|---|---|
+  30	| TC11 | REQ11 | Open details from a card | Positive | CP | 1. Note name and price on the "Claw Hammer" card.<br>2. Click the card.<br>3. Read name and price on the details page. | Claw Hammer | Name and price are the same on card and details page. |
+  31	| TC12 | REQ12 | Product information is complete | Positive | CP | 1. Click the "Claw Hammer" card.<br>2. Wait for the page.<br>3. Check each item in the expected result. | Claw Hammer | Image, name, category, brand, highlighted CO₂ letter, price and description are visible and not empty. |
+  32	| TC13 | REQ13 | Increase quantity | Positive, state transition | CP, then open "Claw Hammer"; quantity is 1 | 1. Click "+" once.<br>2. Read the quantity. | One click | Quantity is 2. |
+  33	| TC14 | REQ14 | Decrease quantity to the minimum | Boundary Value Analysis, state transition | CP, then open "Claw Hammer" | 
+  [... shortened, 2608 more characters]
+
+[17:05:19 UTC] TOOL CALL #2  Glob
+  input: {"pattern": "**/*"}
+[17:05:19 UTC] RESULT of #2
+  PD_P03_used_zeel.md
+
+[17:05:21 UTC] CLAUDE:
+The file lists ten test cases, TC11 to TC20, on a public practice site. I'll load the Playwright tools and check that the site loads.
+
+
+[17:05:23 UTC] TOOL CALL #3  ToolSearch
+  input: {"query": "select:mcp__plugin_playwright_playwright__browser_navigate,mcp__plugin_playwright_playwright__browser_snapshot,mcp__plugin_playwright_playwright__browser_click,mcp__plugin_playwright_playwright__browser_close,mcp__plugin_playwright_playwright__browser_take_screenshot,mcp__plugin_playwright_playwright__browser_type,mcp__plugin_playwright_playwright__browser_wait_for,mcp__plugin_playwright_playwright__browser_resize,mcp__plugin_playwright_playwright__browser_navigate_back,mcp__plugin_playwright_playwright__browser_press_key,mcp__plugin_playwright_playwright__browser_find,mcp__plugin_playwright_playwright__browser_tabs", "max_results": 12}
+[17:05:23 UTC] RESULT of #3
+  [tool_reference]
+  [tool_reference]
+  [tool_reference]
+  [tool_reference]
+  [tool_reference]
+  [tool_reference]
+  [tool_reference]
+  [tool_reference]
+  [tool_reference]
+  [tool_reference]
+  [tool_reference]
+  [tool_reference]
+
+[17:05:26 UTC] TOOL CALL #4  playwright: browser_close
+  input: {}
+
+[17:05:26 UTC] TOOL CALL #5  playwright: browser_navigate
+  input: {"url": "https://with-bugs.practicesoftwaretesting.com/"}
+
+[17:05:26 UTC] TOOL CALL #6  playwright: browser_resize
+  input: {"width": 1400, "height": 900}
+
+[17:05:27 UTC] TOOL CALL #7  playwright: browser_wait_for
+  input: {"text": "Claw Hammer"}
+
+[17:05:27 UTC] TOOL CALL #8  playwright: browser_snapshot
+  input: {}
+[17:05:29 UTC] RESULT of #4
+  ### Result
+  No open tabs. Navigate to a URL to create one.
+  ### Ran Playwright code
+  ```js
+  await browser.close();
+  ```
+[17:05:31 UTC] RESULT of #5
+  ### Ran Playwright code
+  ```js
+  await page.goto('https://with-bugs.practicesoftwaretesting.com/');
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 3 errors, 0 warnings
+  ### Snapshot r1
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-05-31-587Z.yml)
+  ### Events
+  - New console entries: .playwright-mcp\console-2026-12-26T17-05-30-336Z.log#L1-L3
+[17:05:31 UTC] RESULT of #6
+  ### Ran Playwright code
+  ```js
+  await page.setViewportSize({ width: 1400, height: 900 });
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Events
+  - New console entries: .playwright-mcp\console-2026-12-26T17-05-30-336Z.log#L4
+[17:05:31 UTC] RESULT of #7
+  ### Result
+  Waited for Claw Hammer
+  ### Ran Playwright code
+  ```js
+  await page.getByText("Claw Hammer").first().waitFor({ state: 'visible' });
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r2
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-05-31-781Z.yml)
+[17:05:31 UTC] RESULT of #8
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r2
+  ```yaml
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - text: View the
+      - link "Documentation" [ref=e4] [cursor=pointer]:
+        - /url: https://testsmith-io.github.io/practice-software-testing/#/
+      - text: for this application.
+    - generic [ref=e5]:
+      - generic [ref=e7]:
+        - generic [ref=e8]: 🐛 Bug Hunting Mode - Find & Report Bugs!
+        - button "Bug Hunting Guide" [ref=e9] [cursor=pointer]
+      - navigation [ref=e10]:
+        - generic [ref=e11]:
+          - link "Practice Software Testing - Toolshop" [ref=e12] [cursor=pointer]:
+            - /url: ""
+          - menubar "Main menu" [ref=e15]:
+            - menuitem [ref=e16]:
+              - link "Home" [ref=e17] [cursor=pointer]:
+                - /url: "#/contact"
+            - menuitem [ref=e18]:
+              - button "Categories" [ref=e19] [cursor=pointer]
+            - menuitem [ref=e20]:
+              - link "Contakt" [ref=e21] [cursor=pointer]:
+                - /url: "#/contact"
+            - menuitem [ref=e22]:
+              - link "Sign in" [ref=e23] [cursor=pointer]:
+                - /url: "#/auth/login"
+    - generic [ref=e25]:
+      - generic [ref=e26]:
+        - paragraph [ref=e27]
+        - separator [ref=e29]
+      - generic [ref=e30]:
+        - generic [ref=e31]:
+          - heading " Sorth" [level=4] [ref=e32]:
+            - generic [ref=e33]: 
+            - text: Sorth
+          - separator [ref=e34]
+          - combobox [ref=e37]:
+            - option [selected]
+            - option "Name (A - Z)"
+            - option "Name (Z - A)"
+            - option "Price (High - Low)"
+            - option "Price (Low - High)"
+            - option "CO₂ Rating (Best First)"
+            - option "CO₂ Rating (Worst First)"
+          - heading " Price Range" [level=4] [ref=e38]:
+            - generic [ref=e39]: 
+            - text: Price Range
+          - separator [ref=e40]
+          - generic "ngx-slider" [ref=e42]:
+            - slider "ngx-slider" [ref=e47] [cursor=pointer]
+            - slider "ngx-slider-max" [ref=e48] [cursor=pointer]
+            - generic [ref=e49]: "0"
+            - generic [ref=e50]: "200"
+            - generic [ref=e51]: "1"
+            - generic [ref=e52]: "100"
+          - heading "Search" [level=4] [ref=e54]
+          - separator [ref=e56]
+          - generic [ref=e58]:
+            - textbox [ref=e59]
+            - button "X" [ref=e60] [cursor=pointer]
+            - b
+  [... shortened, 11010 more characters]
+
+[17:05:33 UTC] CLAUDE:
+The site is loaded, signed out ("Sign in" is showing), with no cart icon in the menu. The "Claw Hammer" card shows **$11.48**. Next I'll click the card.
+
+
+[17:05:34 UTC] TOOL CALL #9  playwright: browser_click
+  input: {"element": "Claw Hammer card", "target": "e271"}
+
+[17:05:34 UTC] TOOL CALL #10  playwright: browser_wait_for
+  input: {"time": 3}
+
+[17:05:35 UTC] TOOL CALL #11  playwright: browser_snapshot
+  input: {}
+
+[17:05:35 UTC] TOOL CALL #12  playwright: browser_take_screenshot
+  input: {"scale": "css"}
+[17:05:36 UTC] RESULT of #9
+  ### Ran Playwright code
+  ```js
+  await page.locator('[data-test="product-8"]').click();
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r3
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-05-36-234Z.yml)
+[17:05:39 UTC] RESULT of #10
+  ### Result
+  Waited for 3 seconds
+  ### Ran Playwright code
+  ```js
+  await new Promise(f => setTimeout(f, 3 * 1000));
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r3
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-05-39-303Z.yml)
+  ### Snapshot changes since r3
+  - None
+[17:05:39 UTC] RESULT of #11
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r3
+  ```yaml
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - text: View the
+      - link "Documentation" [ref=e4] [cursor=pointer]:
+        - /url: https://testsmith-io.github.io/practice-software-testing/#/
+      - text: for this application.
+    - generic [ref=e5]:
+      - generic [ref=e7]:
+        - generic [ref=e8]: 🐛 Bug Hunting Mode - Find & Report Bugs!
+        - button "Bug Hunting Guide" [ref=e9] [cursor=pointer]
+      - navigation [ref=e10]:
+        - generic [ref=e11]:
+          - link "Practice Software Testing - Toolshop" [ref=e12] [cursor=pointer]:
+            - /url: ""
+          - menubar "Main menu" [ref=e15]:
+            - menuitem [ref=e16]:
+              - link "Home" [ref=e17] [cursor=pointer]:
+                - /url: "#/contact"
+            - menuitem [ref=e18]:
+              - button "Categories" [ref=e19] [cursor=pointer]
+            - menuitem [ref=e20]:
+              - link "Contakt" [ref=e21] [cursor=pointer]:
+                - /url: "#/contact"
+            - menuitem [ref=e22]:
+              - link "Sign in" [ref=e23] [cursor=pointer]:
+                - /url: "#/auth/login"
+    - generic [ref=e319]:
+      - generic [ref=e320]:
+        - figure "Photo by Andrew George on Unsplash." [ref=e322]:
+          - generic [ref=e323]:
+            - img "A generic square placeholder image with rounded corners in a figure." [ref=e324]
+            - generic [ref=e325]: ECO
+          - generic [ref=e326]:
+            - text: Photo by
+            - link "Andrew George" [ref=e327] [cursor=pointer]:
+              - /url: https://unsplash.com/@andrewjoegeorge
+            - text: "on"
+            - link "Unsplash" [ref=e328] [cursor=pointer]:
+              - /url: https://unsplash.com/photos/YU2mCvXR0wA
+            - text: .
+        - generic [ref=e329]:
+          - heading "Claw Hammer" [level=1] [ref=e330]
+          - paragraph [ref=e331]:
+            - generic "category" [ref=e332]: Hammer
+            - generic "brand" [ref=e333]: Brand name 1
+            - generic "Environmental impact rating (A=lowest, E=highest)" [ref=e334]:
+              - text: "CO₂:"
+              - generic [ref=e335]: A
+              - generic [ref=e336]: B
+              - generic [ref=e337]: C
+              - generic [ref=e338]: D
+              - generic [ref=e339]: E
+          - generic [ref=e340]: $11.48
+          - paragraph [ref=e341]: Traditional claw hammer with a polished carbo
+  [... shortened, 4336 more characters]
+[17:05:39 UTC] RESULT of #12
+  ### Result
+  - [Screenshot of viewport](.playwright-mcp\page-2026-12-26T17-05-39-747Z.png)
+  ### Ran Playwright code
+  ```js
+  // Screenshot viewport and save it as .playwright-mcp\page-2026-12-26T17-05-39-747Z.png
+  await page.screenshot({
+    path: '.playwright-mcp\\page-2026-12-26T17-05-39-747Z.png',
+    scale: 'css',
+    type: 'png'
+  });
+  ```
+  [image]
+  [Image: source: C:\Users\ADMIN\.claude\projects\C--Users-ADMIN-sqa-clean\fe6ef7c9-1890-45e9-b2f6-5f70c5987ae7\tool-results\mcp-plugin_playwright_playwright-blob-1798304739792-b3wbio.png]
+
+[17:05:42 UTC] CLAUDE:
+The name and price match, so TC11 passes. I'll save the evidence under the required file name.
+
+
+[17:05:43 UTC] TOOL CALL #13  playwright: browser_take_screenshot
+  input: {"scale": "css", "filename": "TC11_Pass_2026-12-26_zeel_run2.png"}
+
+[17:05:43 UTC] TOOL CALL #14  playwright: browser_close
+  input: {}
+
+[17:05:43 UTC] TOOL CALL #15  Glob
+  input: {"pattern": "*.png"}
+[17:05:43 UTC] RESULT of #13
+  ### Result
+  - [Screenshot of viewport](./TC11_Pass_2026-12-26_zeel_run2.png)
+  ### Ran Playwright code
+  ```js
+  // Screenshot viewport and save it as ./TC11_Pass_2026-12-26_zeel_run2.png
+  await page.screenshot({
+    path: './TC11_Pass_2026-12-26_zeel_run2.png',
+    scale: 'css',
+    type: 'png'
+  });
+  ```
+[17:05:44 UTC] RESULT of #14
+  ### Result
+  No open tabs. Navigate to a URL to create one.
+  ### Ran Playwright code
+  ```js
+  await browser.close();
+  ```
+[17:05:44 UTC] RESULT of #15
+  .playwright-mcp\page-2026-12-26T17-05-39-747Z.png
+  TC11_Pass_2026-12-26_zeel_run2.png
+
+[17:05:49 UTC] TOOL CALL #16  playwright: browser_navigate
+  input: {"url": "https://with-bugs.practicesoftwaretesting.com/"}
+
+[17:05:49 UTC] TOOL CALL #17  playwright: browser_resize
+  input: {"width": 1400, "height": 900}
+
+[17:05:49 UTC] TOOL CALL #18  playwright: browser_wait_for
+  input: {"text": "Thor Hammer"}
+
+[17:05:50 UTC] TOOL CALL #19  playwright: browser_take_screenshot
+  input: {"scale": "css"}
+
+[17:05:50 UTC] TOOL CALL #20  playwright: browser_click
+  input: {"element": "Claw Hammer card", "target": "[data-test=\"product-8\"]"}
+
+[17:05:51 UTC] TOOL CALL #21  playwright: browser_wait_for
+  input: {"time": 3}
+
+[17:05:51 UTC] TOOL CALL #22  playwright: browser_find
+  input: {"regex": "/category|brand\"|CO₂|\\$\\d|Traditional claw|heading \"Claw Hammer\" /"}
+
+[17:05:51 UTC] TOOL CALL #23  playwright: browser_take_screenshot
+  input: {"scale": "css"}
+[17:05:53 UTC] RESULT of #16
+  ### Ran Playwright code
+  ```js
+  await page.goto('https://with-bugs.practicesoftwaretesting.com/');
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 1 errors, 0 warnings
+  ### Snapshot r1
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-05-53-173Z.yml)
+  ### Events
+  - New console entries: .playwright-mcp\console-2026-12-26T17-05-52-854Z.log#L1
+[17:05:53 UTC] RESULT of #17
+  ### Ran Playwright code
+  ```js
+  await page.setViewportSize({ width: 1400, height: 900 });
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 2 errors, 0 warnings
+[17:05:53 UTC] RESULT of #18
+  ### Result
+  Waited for Thor Hammer
+  ### Ran Playwright code
+  ```js
+  await page.getByText("Thor Hammer").first().waitFor({ state: 'visible' });
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 2 errors, 0 warnings
+  ### Snapshot r2
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-05-53-422Z.yml)
+  ### Events
+  - New console entries: .playwright-mcp\console-2026-12-26T17-05-52-854Z.log#L2
+[17:05:53 UTC] RESULT of #19
+  ### Result
+  - [Screenshot of viewport](.playwright-mcp\page-2026-12-26T17-05-53-731Z.png)
+  ### Ran Playwright code
+  ```js
+  // Screenshot viewport and save it as .playwright-mcp\page-2026-12-26T17-05-53-731Z.png
+  await page.screenshot({
+    path: '.playwright-mcp\\page-2026-12-26T17-05-53-731Z.png',
+    scale: 'css',
+    type: 'png'
+  });
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Events
+  - New console entries: .playwright-mcp\console-2026-12-26T17-05-52-854Z.log#L3-L4
+  [image]
+  [Image: source: C:\Users\ADMIN\.claude\projects\C--Users-ADMIN-sqa-clean\fe6ef7c9-1890-45e9-b2f6-5f70c5987ae7\tool-results\mcp-plugin_playwright_playwright-blob-1798304753784-s5kqu7.png]
+[17:05:55 UTC] RESULT of #20
+  ### Ran Playwright code
+  ```js
+  await page.locator('[data-test="product-8"]').click();
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r3
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-05-55-024Z.yml)
+[17:05:58 UTC] RESULT of #21
+  ### Result
+  Waited for 3 seconds
+  ### Ran Playwright code
+  ```js
+  await new Promise(f => setTimeout(f, 3 * 1000));
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r3
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-05-58-084Z.yml)
+  ### Snapshot changes since r3
+  - None
+[17:05:58 UTC] RESULT of #22
+  ### Result
+  Found 6 matches for /category|brand"|CO₂|\$\d|Traditional claw|heading "Claw Hammer" /:
+  
+  - generic [ref=e2]:
+    - generic [ref=e319]:
+      - generic [ref=e320]:
+        - figure "Photo by Andrew George on Unsplash." [ref=e322]:
+          ...
+          - generic [ref=e326]:
+            ...
+            - link "Unsplash" [ref=e328] [cursor=pointer]:
+              - /url: https://unsplash.com/photos/YU2mCvXR0wA
+            - text: .
+        - generic [ref=e329]:
+          - heading "Claw Hammer" [level=1] [ref=e330]
+          - paragraph [ref=e331]:
+            - generic "category" [ref=e332]: Hammer
+            - generic "brand" [ref=e333]: Brand name 1
+            - generic "Environmental impact rating (A=lowest, E=highest)" [ref=e334]:
+              - text: "CO₂:"
+              - generic [ref=e335]: A
+              - generic [ref=e336]: B
+              - generic [ref=e337]: C
+              - generic [ref=e338]: D
+              - generic [ref=e339]: E
+          - generic [ref=e340]: $11.48
+          - paragraph [ref=e341]: Traditional claw hammer with a polished carbon steel head engineered for driving and removing nails with precision and confidence. The rubber-wrapped handle provides a secure, comfortable grip even in wet, dusty, or cold conditions where bare metal or wood handles would slip. At 500g, it offers the ideal balance between striking power and maneuverability for general carpentry, framing, and construction tasks. The curved claw design allows for smooth nail extraction without gouging or marring wood surfaces, protecting your finished work. The head-to-handle connection uses an epoxy-bonded wedge system that prevents loosening over time. A reliable, no-nonsense tool that professional carpenters and weekend builders alike reach for every day.
+          - generic [ref=e342]:
+            - button "" [ref=e343] [cursor=pointer]
+            - spinbutton [ref=e345]: "1"
+[17:05:58 UTC] RESULT of #23
+  ### Result
+  - [Screenshot of viewport](.playwright-mcp\page-2026-12-26T17-05-58-398Z.png)
+  ### Ran Playwright code
+  ```js
+  // Screenshot viewport and save it as .playwright-mcp\page-2026-12-26T17-05-58-398Z.png
+  await page.screenshot({
+    path: '.playwright-mcp\\page-2026-12-26T17-05-58-398Z.png',
+    scale: 'css',
+    type: 'png'
+  });
+  ```
+  [image]
+  [Image: source: C:\Users\ADMIN\.claude\projects\C--Users-ADMIN-sqa-clean\fe6ef7c9-1890-45e9-b2f6-5f70c5987ae7\tool-results\mcp-plugin_playwright_playwright-blob-1798304758438-nupvx9.png]
+
+[17:06:00 UTC] CLAUDE:
+All seven items are visible, with D highlighted as the CO₂ letter.
+
+
+[17:06:01 UTC] TOOL CALL #24  playwright: browser_take_screenshot
+  input: {"scale": "css", "filename": "TC12_Pass_2026-12-26_zeel_run2.png"}
+
+[17:06:01 UTC] TOOL CALL #25  playwright: browser_close
+  input: {}
+[17:06:01 UTC] RESULT of #24
+  ### Result
+  - [Screenshot of viewport](./TC12_Pass_2026-12-26_zeel_run2.png)
+  ### Ran Playwright code
+  ```js
+  // Screenshot viewport and save it as ./TC12_Pass_2026-12-26_zeel_run2.png
+  await page.screenshot({
+    path: './TC12_Pass_2026-12-26_zeel_run2.png',
+    scale: 'css',
+    type: 'png'
+  });
+  ```
+[17:06:02 UTC] RESULT of #25
+  ### Result
+  No open tabs. Navigate to a URL to create one.
+  ### Ran Playwright code
+  ```js
+  await browser.close();
+  ```
+
+[17:06:06 UTC] TOOL CALL #26  playwright: browser_navigate
+  input: {"url": "https://with-bugs.practicesoftwaretesting.com/"}
+
+[17:06:06 UTC] TOOL CALL #27  playwright: browser_resize
+  input: {"width": 1400, "height": 900}
+
+[17:06:06 UTC] TOOL CALL #28  playwright: browser_wait_for
+  input: {"text": "Thor Hammer"}
+
+[17:06:07 UTC] TOOL CALL #29  playwright: browser_find
+  input: {"regex": "/menuitem|Sign in|cart/"}
+
+[17:06:08 UTC] TOOL CALL #30  playwright: browser_click
+  input: {"element": "Claw Hammer card", "target": "[data-test=\"product-8\"]"}
+
+[17:06:08 UTC] TOOL CALL #31  playwright: browser_wait_for
+  input: {"text": "Traditional claw hammer"}
+
+[17:06:08 UTC] TOOL CALL #32  playwright: browser_find
+  input: {"regex": "/spinbutton|button \"\\+\"|heading \"Claw Hammer\" /"}
+[17:06:10 UTC] RESULT of #26
+  ### Ran Playwright code
+  ```js
+  await page.goto('https://with-bugs.practicesoftwaretesting.com/');
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 1 errors, 0 warnings
+  ### Snapshot r1
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-06-10-076Z.yml)
+  ### Events
+  - New console entries: .playwright-mcp\console-2026-12-26T17-06-09-809Z.log#L1
+[17:06:10 UTC] RESULT of #27
+  ### Ran Playwright code
+  ```js
+  await page.setViewportSize({ width: 1400, height: 900 });
+  ```
+[17:06:10 UTC] RESULT of #28
+  ### Result
+  Waited for Thor Hammer
+  ### Ran Playwright code
+  ```js
+  await page.getByText("Thor Hammer").first().waitFor({ state: 'visible' });
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 3 errors, 0 warnings
+  ### Snapshot r2
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-06-10-491Z.yml)
+[17:06:10 UTC] RESULT of #29
+  ### Result
+  Found 5 matches for /menuitem|Sign in|cart/:
+  
+  - generic [ref=e2]:
+    - generic [ref=e5]:
+      - navigation [ref=e10]:
+        - generic [ref=e11]:
+          - link "Practice Software Testing - Toolshop" [ref=e12] [cursor=pointer]:
+            - /url: ""
+          - menubar "Main menu" [ref=e15]:
+            - menuitem [ref=e16]:
+              - link "Home" [ref=e17] [cursor=pointer]:
+                - /url: "#/contact"
+            - menuitem [ref=e18]:
+              - button "Categories" [ref=e19] [cursor=pointer]
+            - menuitem [ref=e20]:
+              - link "Contakt" [ref=e21] [cursor=pointer]:
+                - /url: "#/contact"
+            - menuitem [ref=e22]:
+              - link "Sign in" [ref=e23] [cursor=pointer]:
+                - /url: "#/auth/login"
+    - generic [ref=e25]:
+      - generic [ref=e26]:
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Events
+  - New console entries: .playwright-mcp\console-2026-12-26T17-06-09-809Z.log#L2-L4
+[17:06:11 UTC] RESULT of #30
+  ### Ran Playwright code
+  ```js
+  await page.locator('[data-test="product-8"]').click();
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r3
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-06-11-777Z.yml)
+[17:06:11 UTC] RESULT of #31
+  ### Result
+  Waited for Traditional claw hammer
+  ### Ran Playwright code
+  ```js
+  await page.getByText("Traditional claw hammer").first().waitFor({ state: 'visible' });
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r3
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-06-11-852Z.yml)
+  ### Snapshot changes since r3
+  - None
+[17:06:11 UTC] RESULT of #32
+  ### Result
+  Found 3 matches for /spinbutton|button "\+"|heading "Claw Hammer" /:
+  
+  - generic [ref=e2]:
+    - generic [ref=e319]:
+      - generic [ref=e320]:
+        - figure "Photo by Andrew George on Unsplash." [ref=e322]:
+          ...
+          - generic [ref=e326]:
+            ...
+            - link "Unsplash" [ref=e328] [cursor=pointer]:
+              - /url: https://unsplash.com/photos/YU2mCvXR0wA
+            - text: .
+        - generic [ref=e329]:
+          - heading "Claw Hammer" [level=1] [ref=e330]
+          - paragraph [ref=e331]:
+            - generic "category" [ref=e332]: Hammer
+            - generic "brand" [ref=e333]: Brand name 1
+  
+  ----
+  
+  - generic [ref=e2]:
+    - generic [ref=e319]:
+      - generic [ref=e320]:
+        - generic [ref=e329]:
+          - paragraph [ref=e341]: Traditional claw hammer with a polished carbon steel head engineered for driving and removing nails with precision and confidence. The rubber-wrapped handle provides a secure, comfortable grip even in wet, dusty, or cold conditions where bare metal or wood handles would slip. At 500g, it offers the ideal balance between striking power and maneuverability for general carpentry, framing, and construction tasks. The curved claw design allows for smooth nail extraction without gouging or marring wood surfaces, protecting your finished work. The head-to-handle connection uses an epoxy-bonded wedge system that prevents loosening over time. A reliable, no-nonsense tool that professional carpenters and weekend builders alike reach for every day.
+          - generic [ref=e342]:
+            - button "" [ref=e343] [cursor=pointer]
+            - spinbutton [ref=e345]: "1"
+            - button "+" [ref=e346] [cursor=pointer]
+          - generic [ref=e348]:
+            - button " Add to cart" [ref=e349] [cursor=pointer]:
+              - generic [ref=e350]: 
+
+[17:06:13 UTC] CLAUDE:
+Preconditions hold and the quantity is 1. I'll click "+" once.
+
+
+[17:06:13 UTC] TOOL CALL #33  playwright: browser_click
+  input: {"element": "+ button", "target": "e346"}
+
+[17:06:14 UTC] TOOL CALL #34  playwright: browser_wait_for
+  input: {"time": 1}
+
+[17:06:14 UTC] TOOL CALL #35  playwright: browser_find
+  input: {"regex": "/spinbutton/"}
+
+[17:06:14 UTC] TOOL CALL #36  playwright: browser_take_screenshot
+  input: {"scale": "css"}
+[17:06:15 UTC] RESULT of #33
+  ### Ran Playwright code
+  ```js
+  await page.locator('[data-test="increase-quantity"]').click();
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r4
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-06-15-206Z.yml)
+  ### Snapshot changes since r3
+  ```diff
+    - generic [ref=e2]:
+      - generic [ref=e319]:
+        - generic [ref=e320]:
+          - generic [ref=e329]:
+            - generic [ref=e342]:
+  -           - button "+" [ref=e346] [cursor=pointer]
+  +           - button "+" [active] [ref=e346] [cursor=pointer]
+  ```
+[17:06:16 UTC] RESULT of #34
+  ### Result
+  Waited for 1 seconds
+  ### Ran Playwright code
+  ```js
+  await new Promise(f => setTimeout(f, 1 * 1000));
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r4
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-06-16-274Z.yml)
+  ### Snapshot changes since r4
+  - None
+[17:06:16 UTC] RESULT of #35
+  ### Result
+  Found 1 match for /spinbutton/:
+  
+  - generic [ref=e2]:
+    - generic [ref=e319]:
+      - generic [ref=e320]:
+        - generic [ref=e329]:
+          - paragraph [ref=e341]: Traditional claw hammer with a polished carbon steel head engineered for driving and removing nails with precision and confidence. The rubber-wrapped handle provides a secure, comfortable grip even in wet, dusty, or cold conditions where bare metal or wood handles would slip. At 500g, it offers the ideal balance between striking power and maneuverability for general carpentry, framing, and construction tasks. The curved claw design allows for smooth nail extraction without gouging or marring wood surfaces, protecting your finished work. The head-to-handle connection uses an epoxy-bonded wedge system that prevents loosening over time. A reliable, no-nonsense tool that professional carpenters and weekend builders alike reach for every day.
+          - generic [ref=e342]:
+            - button "" [ref=e343] [cursor=pointer]
+            - spinbutton [ref=e345]: "1"
+            - button "+" [active] [ref=e346] [cursor=pointer]
+          - generic [ref=e348]:
+            - button " Add to cart" [ref=e349] [cursor=pointer]:
+[17:06:16 UTC] RESULT of #36
+  ### Result
+  - [Screenshot of viewport](.playwright-mcp\page-2026-12-26T17-06-16-650Z.png)
+  ### Ran Playwright code
+  ```js
+  // Screenshot viewport and save it as .playwright-mcp\page-2026-12-26T17-06-16-650Z.png
+  await page.screenshot({
+    path: '.playwright-mcp\\page-2026-12-26T17-06-16-650Z.png',
+    scale: 'css',
+    type: 'png'
+  });
+  ```
+  [image]
+  [Image: source: C:\Users\ADMIN\.claude\projects\C--Users-ADMIN-sqa-clean\fe6ef7c9-1890-45e9-b2f6-5f70c5987ae7\tool-results\mcp-plugin_playwright_playwright-blob-1798304776689-kr3lqh.png]
+
+[17:06:18 UTC] CLAUDE:
+The click registered (the button is focused), but the quantity is still 1. TC13 fails.
+
+
+[17:06:19 UTC] TOOL CALL #37  playwright: browser_take_screenshot
+  input: {"scale": "css", "filename": "TC13_Fail_2026-12-26_zeel_run2.png"}
+
+[17:06:19 UTC] TOOL CALL #38  playwright: browser_close
+  input: {}
+[17:06:19 UTC] RESULT of #37
+  ### Result
+  - [Screenshot of viewport](./TC13_Fail_2026-12-26_zeel_run2.png)
+  ### Ran Playwright code
+  ```js
+  // Screenshot viewport and save it as ./TC13_Fail_2026-12-26_zeel_run2.png
+  await page.screenshot({
+    path: './TC13_Fail_2026-12-26_zeel_run2.png',
+    scale: 'css',
+    type: 'png'
+  });
+  ```
+[17:06:20 UTC] RESULT of #38
+  ### Result
+  No open tabs. Navigate to a URL to create one.
+  ### Ran Playwright code
+  ```js
+  await browser.close();
+  ```
+
+[17:06:24 UTC] TOOL CALL #39  playwright: browser_navigate
+  input: {"url": "https://with-bugs.practicesoftwaretesting.com/"}
+
+[17:06:24 UTC] TOOL CALL #40  playwright: browser_resize
+  input: {"width": 1400, "height": 900}
+
+[17:06:24 UTC] TOOL CALL #41  playwright: browser_wait_for
+  input: {"text": "Thor Hammer"}
+
+[17:06:25 UTC] TOOL CALL #42  playwright: browser_find
+  input: {"regex": "/menuitem|Sign in|cart/"}
+
+[17:06:25 UTC] TOOL CALL #43  playwright: browser_click
+  input: {"element": "Claw Hammer card", "target": "[data-test=\"product-8\"]"}
+
+[17:06:26 UTC] TOOL CALL #44  playwright: browser_wait_for
+  input: {"text": "Traditional claw hammer"}
+
+[17:06:26 UTC] TOOL CALL #45  playwright: browser_find
+  input: {"regex": "/spinbutton/"}
+[17:06:27 UTC] RESULT of #39
+  ### Ran Playwright code
+  ```js
+  await page.goto('https://with-bugs.practicesoftwaretesting.com/');
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 1 errors, 0 warnings
+  ### Snapshot r1
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-06-27-905Z.yml)
+  ### Events
+  - New console entries: .playwright-mcp\console-2026-12-26T17-06-27-644Z.log#L1
+[17:06:28 UTC] RESULT of #40
+  ### Ran Playwright code
+  ```js
+  await page.setViewportSize({ width: 1400, height: 900 });
+  ```
+[17:06:28 UTC] RESULT of #41
+  ### Result
+  Waited for Thor Hammer
+  ### Ran Playwright code
+  ```js
+  await page.getByText("Thor Hammer").first().waitFor({ state: 'visible' });
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 3 errors, 0 warnings
+  ### Snapshot r2
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-06-28-189Z.yml)
+  ### Events
+  - New console entries: .playwright-mcp\console-2026-12-26T17-06-27-644Z.log#L2-L3
+[17:06:28 UTC] RESULT of #42
+  ### Result
+  Found 5 matches for /menuitem|Sign in|cart/:
+  
+  - generic [ref=e2]:
+    - generic [ref=e5]:
+      - navigation [ref=e10]:
+        - generic [ref=e11]:
+          - link "Practice Software Testing - Toolshop" [ref=e12] [cursor=pointer]:
+            - /url: ""
+          - menubar "Main menu" [ref=e15]:
+            - menuitem [ref=e16]:
+              - link "Home" [ref=e17] [cursor=pointer]:
+                - /url: "#/contact"
+            - menuitem [ref=e18]:
+              - button "Categories" [ref=e19] [cursor=pointer]
+            - menuitem [ref=e20]:
+              - link "Contakt" [ref=e21] [cursor=pointer]:
+                - /url: "#/contact"
+            - menuitem [ref=e22]:
+              - link "Sign in" [ref=e23] [cursor=pointer]:
+                - /url: "#/auth/login"
+    - generic [ref=e25]:
+      - generic [ref=e26]:
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Events
+  - New console entries: .playwright-mcp\console-2026-12-26T17-06-27-644Z.log#L4
+[17:06:29 UTC] RESULT of #43
+  ### Ran Playwright code
+  ```js
+  await page.locator('[data-test="product-8"]').click();
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r3
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-06-29-449Z.yml)
+[17:06:29 UTC] RESULT of #44
+  ### Result
+  Waited for Traditional claw hammer
+  ### Ran Playwright code
+  ```js
+  await page.getByText("Traditional claw hammer").first().waitFor({ state: 'visible' });
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r3
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-06-29-527Z.yml)
+  ### Snapshot changes since r3
+  - None
+[17:06:29 UTC] RESULT of #45
+  ### Result
+  Found 1 match for /spinbutton/:
+  
+  - generic [ref=e2]:
+    - generic [ref=e319]:
+      - generic [ref=e320]:
+        - generic [ref=e329]:
+          - paragraph [ref=e341]: Traditional claw hammer with a polished carbon steel head engineered for driving and removing nails with precision and confidence. The rubber-wrapped handle provides a secure, comfortable grip even in wet, dusty, or cold conditions where bare metal or wood handles would slip. At 500g, it offers the ideal balance between striking power and maneuverability for general carpentry, framing, and construction tasks. The curved claw design allows for smooth nail extraction without gouging or marring wood surfaces, protecting your finished work. The head-to-handle connection uses an epoxy-bonded wedge system that prevents loosening over time. A reliable, no-nonsense tool that professional carpenters and weekend builders alike reach for every day.
+          - generic [ref=e342]:
+            - button "" [ref=e343] [cursor=pointer]
+            - spinbutton [ref=e345]: "1"
+            - button "+" [ref=e346] [cursor=pointer]
+          - generic [ref=e348]:
+            - button " Add to cart" [ref=e349] [cursor=pointer]:
+
+[17:06:31 UTC] TOOL CALL #46  playwright: browser_type
+  input: {"element": "Quantity field", "target": "e345", "text": "2"}
+
+[17:06:31 UTC] TOOL CALL #47  playwright: browser_find
+  input: {"regex": "/spinbutton/"}
+
+[17:06:32 UTC] TOOL CALL #48  playwright: browser_click
+  input: {"element": "− button", "target": "e343"}
+
+[17:06:32 UTC] TOOL CALL #49  playwright: browser_wait_for
+  input: {"time": 1}
+
+[17:06:33 UTC] TOOL CALL #50  playwright: browser_take_screenshot
+  input: {"scale": "css"}
+
+[17:06:33 UTC] TOOL CALL #51  playwright: browser_click
+  input: {"element": "− button", "target": "e343"}
+
+[17:06:33 UTC] TOOL CALL #52  playwright: browser_wait_for
+  input: {"time": 1}
+
+[17:06:34 UTC] TOOL CALL #53  playwright: browser_find
+  input: {"regex": "/spinbutton/"}
+
+[17:06:34 UTC] TOOL CALL #54  playwright: browser_take_screenshot
+  input: {"scale": "css"}
+[17:06:34 UTC] RESULT of #46
+  ### Ran Playwright code
+  ```js
+  await page.locator('[data-test="quantity"]').fill('2');
+  ```
+[17:06:34 UTC] RESULT of #47
+  ### Result
+  Found 1 match for /spinbutton/:
+  
+  - generic [ref=e2]:
+    - generic [ref=e319]:
+      - generic [ref=e320]:
+        - generic [ref=e329]:
+          - paragraph [ref=e341]: Traditional claw hammer with a polished carbon steel head engineered for driving and removing nails with precision and confidence. The rubber-wrapped handle provides a secure, comfortable grip even in wet, dusty, or cold conditions where bare metal or wood handles would slip. At 500g, it offers the ideal balance between striking power and maneuverability for general carpentry, framing, and construction tasks. The curved claw design allows for smooth nail extraction without gouging or marring wood surfaces, protecting your finished work. The head-to-handle connection uses an epoxy-bonded wedge system that prevents loosening over time. A reliable, no-nonsense tool that professional carpenters and weekend builders alike reach for every day.
+          - generic [ref=e342]:
+            - button "" [ref=e343] [cursor=pointer]
+            - spinbutton [active] [ref=e345]: "2"
+            - button "+" [ref=e346] [cursor=pointer]
+          - generic [ref=e348]:
+            - button " Add to cart" [ref=e349] [cursor=pointer]:
+[17:06:35 UTC] RESULT of #48
+  ### Ran Playwright code
+  ```js
+  await page.locator('[data-test="decrease-quantity"]').click();
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r4
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-06-35-299Z.yml)
+  ### Snapshot changes since r3
+  ```diff
+    - generic [ref=e2]:
+      - generic [ref=e319]:
+        - generic [ref=e320]:
+          - generic [ref=e329]:
+            - generic [ref=e342]:
+  -           - button "" [ref=e343] [cursor=pointer]
+  +           - button "" [active] [ref=e343] [cursor=pointer]
+  -           - spinbutton [ref=e345]: "1"
+  +           - spinbutton [ref=e345]: "2"
+  ```
+[17:06:36 UTC] RESULT of #49
+  ### Result
+  Waited for 1 seconds
+  ### Ran Playwright code
+  ```js
+  await new Promise(f => setTimeout(f, 1 * 1000));
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r4
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-06-36-377Z.yml)
+  ### Snapshot changes since r4
+  - None
+[17:06:36 UTC] RESULT of #50
+  ### Result
+  - [Screenshot of viewport](.playwright-mcp\page-2026-12-26T17-06-36-815Z.png)
+  ### Ran Playwright code
+  ```js
+  // Screenshot viewport and save it as .playwright-mcp\page-2026-12-26T17-06-36-815Z.png
+  await page.screenshot({
+    path: '.playwright-mcp\\page-2026-12-26T17-06-36-815Z.png',
+    scale: 'css',
+    type: 'png'
+  });
+  ```
+  [image]
+  [Image: source: C:\Users\ADMIN\.claude\projects\C--Users-ADMIN-sqa-clean\fe6ef7c9-1890-45e9-b2f6-5f70c5987ae7\tool-results\mcp-plugin_playwright_playwright-blob-1798304796880-pqxj7d.png]
+[17:06:37 UTC] RESULT of #51
+  ### Ran Playwright code
+  ```js
+  await page.locator('[data-test="decrease-quantity"]').click();
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r4
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-06-37-576Z.yml)
+  ### Snapshot changes since r4
+  - None
+[17:06:38 UTC] RESULT of #52
+  ### Result
+  Waited for 1 seconds
+  ### Ran Playwright code
+  ```js
+  await new Promise(f => setTimeout(f, 1 * 1000));
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r4
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-06-38-641Z.yml)
+  ### Snapshot changes since r4
+  - None
+[17:06:38 UTC] RESULT of #53
+  ### Result
+  Found 1 match for /spinbutton/:
+  
+  - generic [ref=e2]:
+    - generic [ref=e319]:
+      - generic [ref=e320]:
+        - generic [ref=e329]:
+          - paragraph [ref=e341]: Traditional claw hammer with a polished carbon steel head engineered for driving and removing nails with precision and confidence. The rubber-wrapped handle provides a secure, comfortable grip even in wet, dusty, or cold conditions where bare metal or wood handles would slip. At 500g, it offers the ideal balance between striking power and maneuverability for general carpentry, framing, and construction tasks. The curved claw design allows for smooth nail extraction without gouging or marring wood surfaces, protecting your finished work. The head-to-handle connection uses an epoxy-bonded wedge system that prevents loosening over time. A reliable, no-nonsense tool that professional carpenters and weekend builders alike reach for every day.
+          - generic [ref=e342]:
+            - button "" [active] [ref=e343] [cursor=pointer]
+            - spinbutton [ref=e345]: "2"
+            - button "+" [ref=e346] [cursor=pointer]
+          - generic [ref=e348]:
+            - button " Add to cart" [ref=e349] [cursor=pointer]:
+[17:06:39 UTC] RESULT of #54
+  ### Result
+  - [Screenshot of viewport](.playwright-mcp\page-2026-12-26T17-06-39-018Z.png)
+  ### Ran Playwright code
+  ```js
+  // Screenshot viewport and save it as .playwright-mcp\page-2026-12-26T17-06-39-018Z.png
+  await page.screenshot({
+    path: '.playwright-mcp\\page-2026-12-26T17-06-39-018Z.png',
+    scale: 'css',
+    type: 'png'
+  });
+  ```
+  [image]
+  [Image: source: C:\Users\ADMIN\.claude\projects\C--Users-ADMIN-sqa-clean\fe6ef7c9-1890-45e9-b2f6-5f70c5987ae7\tool-results\mcp-plugin_playwright_playwright-blob-1798304799053-wsn6m0.png]
+
+[17:06:42 UTC] CLAUDE:
+The quantity was still 2 after both clicks on "−". TC14 fails.
+
+
+[17:06:42 UTC] TOOL CALL #55  playwright: browser_take_screenshot
+  input: {"scale": "css", "filename": "TC14_Fail_2026-12-26_zeel_run2.png"}
+
+[17:06:43 UTC] TOOL CALL #56  playwright: browser_close
+  input: {}
+[17:06:43 UTC] RESULT of #55
+  ### Result
+  - [Screenshot of viewport](./TC14_Fail_2026-12-26_zeel_run2.png)
+  ### Ran Playwright code
+  ```js
+  // Screenshot viewport and save it as ./TC14_Fail_2026-12-26_zeel_run2.png
+  await page.screenshot({
+    path: './TC14_Fail_2026-12-26_zeel_run2.png',
+    scale: 'css',
+    type: 'png'
+  });
+  ```
+[17:06:43 UTC] RESULT of #56
+  ### Result
+  No open tabs. Navigate to a URL to create one.
+  ### Ran Playwright code
+  ```js
+  await browser.close();
+  ```
+
+[17:06:48 UTC] TOOL CALL #57  playwright: browser_navigate
+  input: {"url": "https://with-bugs.practicesoftwaretesting.com/"}
+
+[17:06:49 UTC] TOOL CALL #58  playwright: browser_resize
+  input: {"width": 1400, "height": 900}
+
+[17:06:49 UTC] TOOL CALL #59  playwright: browser_wait_for
+  input: {"text": "Thor Hammer"}
+
+[17:06:49 UTC] TOOL CALL #60  playwright: browser_find
+  input: {"regex": "/menuitem|Sign in|cart/"}
+
+[17:06:50 UTC] TOOL CALL #61  playwright: browser_click
+  input: {"element": "Claw Hammer card", "target": "[data-test=\"product-8\"]"}
+
+[17:06:50 UTC] TOOL CALL #62  playwright: browser_wait_for
+  input: {"text": "Traditional claw hammer"}
+
+[17:06:51 UTC] TOOL CALL #63  playwright: browser_type
+  input: {"element": "Quantity field", "target": "[data-test=\"quantity\"]", "text": "0"}
+
+[17:06:51 UTC] TOOL CALL #64  playwright: browser_find
+  input: {"regex": "/spinbutton|Add to cart\"/"}
+[17:06:53 UTC] RESULT of #57
+  ### Ran Playwright code
+  ```js
+  await page.goto('https://with-bugs.practicesoftwaretesting.com/');
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r1
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-06-53-923Z.yml)
+  ### Events
+  - New console entries: .playwright-mcp\console-2026-12-26T17-06-52-723Z.log#L1-L4
+[17:06:53 UTC] RESULT of #58
+  ### Ran Playwright code
+  ```js
+  await page.setViewportSize({ width: 1400, height: 900 });
+  ```
+[17:06:54 UTC] RESULT of #59
+  ### Result
+  Waited for Thor Hammer
+  ### Ran Playwright code
+  ```js
+  await page.getByText("Thor Hammer").first().waitFor({ state: 'visible' });
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r1
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-06-54-108Z.yml)
+  ### Snapshot changes since r1
+  - None
+[17:06:54 UTC] RESULT of #60
+  ### Result
+  Found 5 matches for /menuitem|Sign in|cart/:
+  
+  - generic [ref=e2]:
+    - generic [ref=e5]:
+      - navigation [ref=e10]:
+        - generic [ref=e11]:
+          - link "Practice Software Testing - Toolshop" [ref=e12] [cursor=pointer]:
+            - /url: ""
+          - menubar "Main menu" [ref=e15]:
+            - menuitem [ref=e16]:
+              - link "Home" [ref=e17] [cursor=pointer]:
+                - /url: "#/contact"
+            - menuitem [ref=e18]:
+              - button "Categories" [ref=e19] [cursor=pointer]
+            - menuitem [ref=e20]:
+              - link "Contakt" [ref=e21] [cursor=pointer]:
+                - /url: "#/contact"
+            - menuitem [ref=e22]:
+              - link "Sign in" [ref=e23] [cursor=pointer]:
+                - /url: "#/auth/login"
+    - generic [ref=e25]:
+      - generic [ref=e26]:
+[17:06:55 UTC] RESULT of #61
+  ### Ran Playwright code
+  ```js
+  await page.locator('[data-test="product-8"]').click();
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r2
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-06-55-483Z.yml)
+[17:06:55 UTC] RESULT of #62
+  ### Result
+  Waited for Traditional claw hammer
+  ### Ran Playwright code
+  ```js
+  await page.getByText("Traditional claw hammer").first().waitFor({ state: 'visible' });
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r2
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-06-55-519Z.yml)
+  ### Snapshot changes since r2
+  - None
+[17:06:55 UTC] RESULT of #63
+  ### Ran Playwright code
+  ```js
+  await page.locator('[data-test="quantity"]').fill('0');
+  ```
+[17:06:55 UTC] RESULT of #64
+  ### Result
+  Found 2 matches for /spinbutton|Add to cart"/:
+  
+  - generic [ref=e2]:
+    - generic [ref=e319]:
+      - generic [ref=e320]:
+        - generic [ref=e329]:
+          - paragraph [ref=e341]: Traditional claw hammer with a polished carbon steel head engineered for driving and removing nails with precision and confidence. The rubber-wrapped handle provides a secure, comfortable grip even in wet, dusty, or cold conditions where bare metal or wood handles would slip. At 500g, it offers the ideal balance between striking power and maneuverability for general carpentry, framing, and construction tasks. The curved claw design allows for smooth nail extraction without gouging or marring wood surfaces, protecting your finished work. The head-to-handle connection uses an epoxy-bonded wedge system that prevents loosening over time. A reliable, no-nonsense tool that professional carpenters and weekend builders alike reach for every day.
+          - generic [ref=e342]:
+            - button "" [ref=e343] [cursor=pointer]
+            - spinbutton [active] [ref=e345]: "1"
+            - button "+" [ref=e346] [cursor=pointer]
+          - generic [ref=e348]:
+            - button " Add to cart" [ref=e349] [cursor=pointer]:
+              - generic [ref=e350]: 
+              - text: Add to cart
+            - button " Add to favourites" [ref=e351] [cursor=pointer]:
+
+[17:06:57 UTC] CLAUDE:
+The field corrected itself from 0 to 1 as soon as I typed. I'll carry on with "Add to cart".
+
+
+[17:06:58 UTC] TOOL CALL #65  playwright: browser_click
+  input: {"element": "Add to cart button", "target": "e349"}
+
+[17:06:58 UTC] TOOL CALL #66  playwright: browser_take_screenshot
+  input: {"scale": "css"}
+
+[17:06:58 UTC] TOOL CALL #67  playwright: browser_find
+  input: {"regex": "/spinbutton|alert|cart|menuitem/"}
+[17:06:59 UTC] RESULT of #65
+  ### Ran Playwright code
+  ```js
+  await page.locator('[data-test="add-to-cart"]').click();
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r3
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-06-59-282Z.yml)
+  ### Snapshot changes since r2
+  ```diff
+    - generic [ref=e2]:
+      - generic [ref=e5]:
+        - navigation [ref=e10]:
+          - generic [ref=e11]:
+            - menubar "Main menu" [ref=e15]:
+              ...
+  +           - menuitem [ref=e394]:
+  +             - link "cart" [ref=e395] [cursor=pointer]:
+  +               - /url: "#/checkout"
+  +               - generic [ref=e396]: 
+  +               - generic [ref=e397]: "1"
+      - generic [ref=e319]:
+        - generic [ref=e320]:
+          - generic [ref=e329]:
+            - generic [ref=e348]:
+  -           - button " Add to cart" [ref=e349] [cursor=pointer]:
+  +           - button " Add to cart" [active] [ref=e349] [cursor=pointer]:
+      ...
+  +   - alert [ref=e398]:
+  +     - generic [ref=e399]: Oeps, something went wrong.
+  ```
+[17:06:59 UTC] RESULT of #67
+  ### Result
+  Found 10 matches for /spinbutton|alert|cart|menuitem/:
+  
+  - generic [ref=e2]:
+    - generic [ref=e5]:
+      - navigation [ref=e10]:
+        - generic [ref=e11]:
+          - link "Practice Software Testing - Toolshop" [ref=e12] [cursor=pointer]:
+            - /url: ""
+          - menubar "Main menu" [ref=e15]:
+            - menuitem [ref=e16]:
+              - link "Home" [ref=e17] [cursor=pointer]:
+                - /url: "#/contact"
+            - menuitem [ref=e18]:
+              - button "Categories" [ref=e19] [cursor=pointer]
+            - menuitem [ref=e20]:
+              - link "Contakt" [ref=e21] [cursor=pointer]:
+                - /url: "#/contact"
+            - menuitem [ref=e22]:
+              - link "Sign in" [ref=e23] [cursor=pointer]:
+                - /url: "#/auth/login"
+            - menuitem [ref=e394]:
+              - link "cart" [ref=e395] [cursor=pointer]:
+                - /url: "#/checkout"
+                - generic [ref=e396]: 
+                - generic [ref=e397]: "1"
+  
+  ----
+  
+  - generic [ref=e2]:
+    - generic [ref=e319]:
+      - generic [ref=e320]:
+        - generic [ref=e329]:
+          - paragraph [ref=e341]: Traditional claw hammer with a polished carbon steel head engineered for driving and removing nails with precision and confidence. The rubber-wrapped handle provides a secure, comfortable grip even in wet, dusty, or cold conditions where bare metal or wood handles would slip. At 500g, it offers the ideal balance between striking power and maneuverability for general carpentry, framing, and construction tasks. The curved claw design allows for smooth nail extraction without gouging or marring wood surfaces, protecting your finished work. The head-to-handle connection uses an epoxy-bonded wedge system that prevents loosening over time. A reliable, no-nonsense tool that professional carpenters and weekend builders alike reach for every day.
+          - generic [ref=e342]:
+            - button "" [ref=e343] [cursor=pointer]
+            - spinbutton [ref=e345]: "1"
+            - button "+" [ref=e346] [cursor=pointer]
+          - generic [ref=e348]:
+            - button " Add to cart" [active] [ref=e349] [cursor=pointer]:
+              - generic [ref=e350]: 
+              - text: Add to cart
+            - button " Add to favourites" [ref=e351] [cursor=pointer]:
+              - generic [ref=e352]: 
+              - text: Add to favourites
+  
+  ----
+  
+  - generic [ref=e2]:
+    - contentinfo [ref=e288]:
+      ...
+      - paragraph [ref=e312]:
+        ...
+        - link "Unsplash" [ref=e314] [cursor=pointer]:
+      
+  [... shortened, 194 more characters]
+[17:06:59 UTC] RESULT of #66
+  ### Result
+  - [Screenshot of viewport](.playwright-mcp\page-2026-12-26T17-06-59-945Z.png)
+  ### Ran Playwright code
+  ```js
+  // Screenshot viewport and save it as .playwright-mcp\page-2026-12-26T17-06-59-945Z.png
+  await page.screenshot({
+    path: '.playwright-mcp\\page-2026-12-26T17-06-59-945Z.png',
+    scale: 'css',
+    type: 'png'
+  });
+  ```
+  [image]
+  [Image: source: C:\Users\ADMIN\.claude\projects\C--Users-ADMIN-sqa-clean\fe6ef7c9-1890-45e9-b2f6-5f70c5987ae7\tool-results\mcp-plugin_playwright_playwright-blob-1798304819968-pb6jpw.png]
+
+[17:07:02 UTC] CLAUDE:
+Part 1 (value 0): the field was corrected to 1, the badge shows 1, and a message reads "Oeps, something went wrong." For part 2 I'll start again from the preconditions and type −1.
+
+
+[17:07:03 UTC] TOOL CALL #68  playwright: browser_close
+  input: {}
+
+[17:07:03 UTC] TOOL CALL #69  playwright: browser_navigate
+  input: {"url": "https://with-bugs.practicesoftwaretesting.com/"}
+
+[17:07:03 UTC] TOOL CALL #70  playwright: browser_resize
+  input: {"width": 1400, "height": 900}
+
+[17:07:04 UTC] TOOL CALL #71  playwright: browser_wait_for
+  input: {"text": "Thor Hammer"}
+
+[17:07:04 UTC] TOOL CALL #72  playwright: browser_find
+  input: {"regex": "/menuitem|Sign in|cart/"}
+
+[17:07:05 UTC] TOOL CALL #73  playwright: browser_click
+  input: {"element": "Claw Hammer card", "target": "[data-test=\"product-8\"]"}
+
+[17:07:05 UTC] TOOL CALL #74  playwright: browser_wait_for
+  input: {"text": "Traditional claw hammer"}
+
+[17:07:06 UTC] TOOL CALL #75  playwright: browser_type
+  input: {"element": "Quantity field", "target": "[data-test=\"quantity\"]", "text": "-1"}
+
+[17:07:07 UTC] TOOL CALL #76  playwright: browser_find
+  input: {"regex": "/spinbutton/"}
+
+[17:07:08 UTC] TOOL CALL #77  playwright: browser_click
+  input: {"element": "Add to cart button", "target": "[data-test=\"add-to-cart\"]"}
+
+[17:07:08 UTC] TOOL CALL #78  playwright: browser_take_screenshot
+  input: {"scale": "css"}
+
+[17:07:08 UTC] TOOL CALL #79  playwright: browser_find
+  input: {"regex": "/spinbutton|alert|link \"cart\"/"}
+[17:07:08 UTC] RESULT of #68
+  ### Result
+  No open tabs. Navigate to a URL to create one.
+  ### Ran Playwright code
+  ```js
+  await browser.close();
+  ```
+[17:07:09 UTC] RESULT of #69
+  ### Ran Playwright code
+  ```js
+  await page.goto('https://with-bugs.practicesoftwaretesting.com/');
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 1 errors, 0 warnings
+  ### Snapshot r1
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-07-09-770Z.yml)
+  ### Events
+  - New console entries: .playwright-mcp\console-2026-12-26T17-07-09-388Z.log#L1
+[17:07:09 UTC] RESULT of #70
+  ### Ran Playwright code
+  ```js
+  await page.setViewportSize({ width: 1400, height: 900 });
+  ```
+[17:07:10 UTC] RESULT of #71
+  ### Result
+  Waited for Thor Hammer
+  ### Ran Playwright code
+  ```js
+  await page.getByText("Thor Hammer").first().waitFor({ state: 'visible' });
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 1 errors, 0 warnings
+  ### Snapshot r2
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-07-10-218Z.yml)
+[17:07:10 UTC] RESULT of #72
+  ### Result
+  Found 5 matches for /menuitem|Sign in|cart/:
+  
+  - generic [ref=e2]:
+    - generic [ref=e5]:
+      - navigation [ref=e10]:
+        - generic [ref=e11]:
+          - link "Practice Software Testing - Toolshop" [ref=e12] [cursor=pointer]:
+            - /url: ""
+          - menubar "Main menu" [ref=e15]:
+            - menuitem [ref=e16]:
+              - link "Home" [ref=e17] [cursor=pointer]:
+                - /url: "#/contact"
+            - menuitem [ref=e18]:
+              - button "Categories" [ref=e19] [cursor=pointer]
+            - menuitem [ref=e20]:
+              - link "Contakt" [ref=e21] [cursor=pointer]:
+                - /url: "#/contact"
+            - menuitem [ref=e22]:
+              - link "Sign in" [ref=e23] [cursor=pointer]:
+                - /url: "#/auth/login"
+    - generic [ref=e25]:
+      - generic [ref=e26]:
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 2 errors, 0 warnings
+[17:07:11 UTC] RESULT of #73
+  ### Ran Playwright code
+  ```js
+  await page.locator('[data-test="product-8"]').click();
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r3
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-07-11-522Z.yml)
+  ### Events
+  - New console entries: .playwright-mcp\console-2026-12-26T17-07-09-388Z.log#L2-L4
+[17:07:11 UTC] RESULT of #74
+  ### Result
+  Waited for Traditional claw hammer
+  ### Ran Playwright code
+  ```js
+  await page.getByText("Traditional claw hammer").first().waitFor({ state: 'visible' });
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r3
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-07-11-596Z.yml)
+  ### Snapshot changes since r3
+  - None
+[17:07:11 UTC] RESULT of #75
+  ### Ran Playwright code
+  ```js
+  await page.locator('[data-test="quantity"]').fill('-1');
+  ```
+[17:07:11 UTC] RESULT of #76
+  ### Result
+  Found 1 match for /spinbutton/:
+  
+  - generic [ref=e2]:
+    - generic [ref=e319]:
+      - generic [ref=e320]:
+        - generic [ref=e329]:
+          - paragraph [ref=e341]: Traditional claw hammer with a polished carbon steel head engineered for driving and removing nails with precision and confidence. The rubber-wrapped handle provides a secure, comfortable grip even in wet, dusty, or cold conditions where bare metal or wood handles would slip. At 500g, it offers the ideal balance between striking power and maneuverability for general carpentry, framing, and construction tasks. The curved claw design allows for smooth nail extraction without gouging or marring wood surfaces, protecting your finished work. The head-to-handle connection uses an epoxy-bonded wedge system that prevents loosening over time. A reliable, no-nonsense tool that professional carpenters and weekend builders alike reach for every day.
+          - generic [ref=e342]:
+            - button "" [ref=e343] [cursor=pointer]
+            - spinbutton [active] [ref=e345]: "1"
+            - button "+" [ref=e346] [cursor=pointer]
+          - generic [ref=e348]:
+            - button " Add to cart" [ref=e349] [cursor=pointer]:
+[17:07:12 UTC] RESULT of #77
+  ### Ran Playwright code
+  ```js
+  await page.locator('[data-test="add-to-cart"]').click();
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r4
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-07-12-441Z.yml)
+  ### Snapshot changes since r3
+  ```diff
+    - generic [ref=e2]:
+      - generic [ref=e5]:
+        - navigation [ref=e10]:
+          - generic [ref=e11]:
+            - menubar "Main menu" [ref=e15]:
+              ...
+  +           - menuitem [ref=e394]:
+  +             - link "cart" [ref=e395] [cursor=pointer]:
+  +               - /url: "#/checkout"
+  +               - generic [ref=e396]: 
+  +               - generic [ref=e397]: "1"
+      - generic [ref=e319]:
+        - generic [ref=e320]:
+          - generic [ref=e329]:
+            - generic [ref=e348]:
+  -           - button " Add to cart" [ref=e349] [cursor=pointer]:
+  +           - button " Add to cart" [active] [ref=e349] [cursor=pointer]:
+      ...
+  +   - alert [ref=e398]:
+  +     - generic [ref=e399]: Oeps, something went wrong.
+  ```
+[17:07:12 UTC] RESULT of #79
+  ### Result
+  Found 3 matches for /spinbutton|alert|link "cart"/:
+  
+  - generic [ref=e2]:
+    - generic [ref=e5]:
+      - navigation [ref=e10]:
+        - generic [ref=e11]:
+          - menubar "Main menu" [ref=e15]:
+            - menuitem [ref=e22]:
+              - link "Sign in" [ref=e23] [cursor=pointer]:
+                - /url: "#/auth/login"
+            - menuitem [ref=e394]:
+              - link "cart" [ref=e395] [cursor=pointer]:
+                - /url: "#/checkout"
+                - generic [ref=e396]: 
+                - generic [ref=e397]: "1"
+  
+  ----
+  
+  - generic [ref=e2]:
+    - generic [ref=e319]:
+      - generic [ref=e320]:
+        - generic [ref=e329]:
+          - paragraph [ref=e341]: Traditional claw hammer with a polished carbon steel head engineered for driving and removing nails with precision and confidence. The rubber-wrapped handle provides a secure, comfortable grip even in wet, dusty, or cold conditions where bare metal or wood handles would slip. At 500g, it offers the ideal balance between striking power and maneuverability for general carpentry, framing, and construction tasks. The curved claw design allows for smooth nail extraction without gouging or marring wood surfaces, protecting your finished work. The head-to-handle connection uses an epoxy-bonded wedge system that prevents loosening over time. A reliable, no-nonsense tool that professional carpenters and weekend builders alike reach for every day.
+          - generic [ref=e342]:
+            - button "" [ref=e343] [cursor=pointer]
+            - spinbutton [ref=e345]: "1"
+            - button "+" [ref=e346] [cursor=pointer]
+          - generic [ref=e348]:
+            - button " Add to cart" [active] [ref=e349] [cursor=pointer]:
+  
+  ----
+  
+  - generic [ref=e2]:
+    - contentinfo [ref=e75]:
+      ...
+      - paragraph [ref=e99]:
+        ...
+        - link "Unsplash" [ref=e101] [cursor=pointer]:
+          - /url: https://unsplash.com/photos/t5YUoHW6zRo
+        - text: .
+    - alert [ref=e398]:
+      - generic [ref=e399]: Oeps, something went wrong.
+    - button "Open chat" [ref=e103] [cursor=pointer]
+[17:07:12 UTC] RESULT of #78
+  ### Result
+  - [Screenshot of viewport](.playwright-mcp\page-2026-12-26T17-07-12-719Z.png)
+  ### Ran Playwright code
+  ```js
+  // Screenshot viewport and save it as .playwright-mcp\page-2026-12-26T17-07-12-719Z.png
+  await page.screenshot({
+    path: '.playwright-mcp\\page-2026-12-26T17-07-12-719Z.png',
+    scale: 'css',
+    type: 'png'
+  });
+  ```
+  [image]
+  [Image: source: C:\Users\ADMIN\.claude\projects\C--Users-ADMIN-sqa-clean\fe6ef7c9-1890-45e9-b2f6-5f70c5987ae7\tool-results\mcp-plugin_playwright_playwright-blob-1798304832765-2n19e3.png]
+
+[17:07:16 UTC] TOOL CALL #80  playwright: browser_wait_for
+  input: {"textGone": "Oeps, something went wrong.", "time": 20}
+
+[17:07:17 UTC] TOOL CALL #81  playwright: browser_take_screenshot
+  input: {"scale": "css", "filename": "TC15_Pass_2026-12-26_zeel_run2.png"}
+
+[17:07:17 UTC] TOOL CALL #82  playwright: browser_find
+  input: {"regex": "/spinbutton|alert|link \"cart\"/"}
+
+[17:07:17 UTC] TOOL CALL #83  playwright: browser_close
+  input: {}
+
+[17:07:18 UTC] TOOL CALL #84  Read
+  input: {"file_path": "C:\\Users\\ADMIN\\sqa-clean\\TC15_Pass_2026-12-26_zeel_run2.png"}
+[17:07:18 UTC] RESULT of #80
+  ### Result
+  Waited for Oeps, something went wrong.
+  ### Ran Playwright code
+  ```js
+  await page.getByText("Oeps, something went wrong.").first().waitFor({ state: 'hidden' });
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r5
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-07-18-447Z.yml)
+  ### Snapshot changes since r4
+  ```diff
+    - generic [ref=e2]:
+  -   - alert [ref=e398]:
+  -     - generic [ref=e399]: Oeps, something went wrong.
+  ```
+[17:07:18 UTC] RESULT of #82
+  ### Result
+  Found 2 matches for /spinbutton|alert|link "cart"/:
+  
+  - generic [ref=e2]:
+    - generic [ref=e5]:
+      - navigation [ref=e10]:
+        - generic [ref=e11]:
+          - menubar "Main menu" [ref=e15]:
+            - menuitem [ref=e22]:
+              - link "Sign in" [ref=e23] [cursor=pointer]:
+                - /url: "#/auth/login"
+            - menuitem [ref=e394]:
+              - link "cart" [ref=e395] [cursor=pointer]:
+                - /url: "#/checkout"
+                - generic [ref=e396]: 
+                - generic [ref=e397]: "1"
+  
+  ----
+  
+  - generic [ref=e2]:
+    - generic [ref=e319]:
+      - generic [ref=e320]:
+        - generic [ref=e329]:
+          - paragraph [ref=e341]: Traditional claw hammer with a polished carbon steel head engineered for driving and removing nails with precision and confidence. The rubber-wrapped handle provides a secure, comfortable grip even in wet, dusty, or cold conditions where bare metal or wood handles would slip. At 500g, it offers the ideal balance between striking power and maneuverability for general carpentry, framing, and construction tasks. The curved claw design allows for smooth nail extraction without gouging or marring wood surfaces, protecting your finished work. The head-to-handle connection uses an epoxy-bonded wedge system that prevents loosening over time. A reliable, no-nonsense tool that professional carpenters and weekend builders alike reach for every day.
+          - generic [ref=e342]:
+            - button "" [ref=e343] [cursor=pointer]
+            - spinbutton [ref=e345]: "1"
+            - button "+" [ref=e346] [cursor=pointer]
+          - generic [ref=e348]:
+            - button " Add to cart" [active] [ref=e349] [cursor=pointer]:
+[17:07:18 UTC] RESULT of #81
+  ### Result
+  - [Screenshot of viewport](./TC15_Pass_2026-12-26_zeel_run2.png)
+  ### Ran Playwright code
+  ```js
+  // Screenshot viewport and save it as ./TC15_Pass_2026-12-26_zeel_run2.png
+  await page.screenshot({
+    path: './TC15_Pass_2026-12-26_zeel_run2.png',
+    scale: 'css',
+    type: 'png'
+  });
+  ```
+[17:07:19 UTC] RESULT of #83
+  ### Result
+  No open tabs. Navigate to a URL to create one.
+  ### Ran Playwright code
+  ```js
+  await browser.close();
+  ```
+[17:07:19 UTC] RESULT of #84
+  [image]
+
+[17:07:24 UTC] TOOL CALL #85  playwright: browser_navigate
+  input: {"url": "https://with-bugs.practicesoftwaretesting.com/"}
+
+[17:07:24 UTC] TOOL CALL #86  playwright: browser_resize
+  input: {"width": 1400, "height": 900}
+
+[17:07:25 UTC] TOOL CALL #87  playwright: browser_wait_for
+  input: {"text": "Thor Hammer"}
+
+[17:07:25 UTC] TOOL CALL #88  playwright: browser_find
+  input: {"regex": "/menuitem|Sign in|cart/"}
+
+[17:07:26 UTC] TOOL CALL #89  playwright: browser_click
+  input: {"element": "Claw Hammer card", "target": "[data-test=\"product-8\"]"}
+
+[17:07:26 UTC] TOOL CALL #90  playwright: browser_wait_for
+  input: {"text": "Traditional claw hammer"}
+
+[17:07:27 UTC] TOOL CALL #91  playwright: browser_type
+  input: {"element": "Quantity field", "target": "[data-test=\"quantity\"]", "text": "2"}
+
+[17:07:28 UTC] TOOL CALL #92  playwright: browser_click
+  input: {"element": "Add to cart button", "target": "[data-test=\"add-to-cart\"]"}
+
+[17:07:28 UTC] TOOL CALL #93  playwright: browser_take_screenshot
+  input: {"scale": "css"}
+
+[17:07:28 UTC] TOOL CALL #94  playwright: browser_find
+  input: {"regex": "/spinbutton|alert|link \"cart\"/"}
+[17:07:29 UTC] RESULT of #85
+  ### Ran Playwright code
+  ```js
+  await page.goto('https://with-bugs.practicesoftwaretesting.com/');
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 1 errors, 0 warnings
+  ### Snapshot r1
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-07-29-737Z.yml)
+  ### Events
+  - New console entries: .playwright-mcp\console-2026-12-26T17-07-29-498Z.log#L1
+[17:07:29 UTC] RESULT of #86
+  ### Ran Playwright code
+  ```js
+  await page.setViewportSize({ width: 1400, height: 900 });
+  ```
+[17:07:29 UTC] RESULT of #87
+  ### Result
+  Waited for Thor Hammer
+  ### Ran Playwright code
+  ```js
+  await page.getByText("Thor Hammer").first().waitFor({ state: 'visible' });
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 1 errors, 0 warnings
+  ### Snapshot r2
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-07-29-977Z.yml)
+[17:07:30 UTC] RESULT of #88
+  ### Result
+  Found 5 matches for /menuitem|Sign in|cart/:
+  
+  - generic [ref=e2]:
+    - generic [ref=e5]:
+      - navigation [ref=e10]:
+        - generic [ref=e11]:
+          - link "Practice Software Testing - Toolshop" [ref=e12] [cursor=pointer]:
+            - /url: ""
+          - menubar "Main menu" [ref=e15]:
+            - menuitem [ref=e16]:
+              - link "Home" [ref=e17] [cursor=pointer]:
+                - /url: "#/contact"
+            - menuitem [ref=e18]:
+              - button "Categories" [ref=e19] [cursor=pointer]
+            - menuitem [ref=e20]:
+              - link "Contakt" [ref=e21] [cursor=pointer]:
+                - /url: "#/contact"
+            - menuitem [ref=e22]:
+              - link "Sign in" [ref=e23] [cursor=pointer]:
+                - /url: "#/auth/login"
+    - generic [ref=e25]:
+      - generic [ref=e26]:
+[17:07:31 UTC] RESULT of #89
+  ### Ran Playwright code
+  ```js
+  await page.locator('[data-test="product-8"]').click();
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r3
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-07-31-260Z.yml)
+  ### Events
+  - New console entries: .playwright-mcp\console-2026-12-26T17-07-29-498Z.log#L2-L4
+[17:07:31 UTC] RESULT of #90
+  ### Result
+  Waited for Traditional claw hammer
+  ### Ran Playwright code
+  ```js
+  await page.getByText("Traditional claw hammer").first().waitFor({ state: 'visible' });
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r3
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-07-31-298Z.yml)
+  ### Snapshot changes since r3
+  - None
+[17:07:31 UTC] RESULT of #91
+  ### Ran Playwright code
+  ```js
+  await page.locator('[data-test="quantity"]').fill('2');
+  ```
+[17:07:32 UTC] RESULT of #92
+  ### Ran Playwright code
+  ```js
+  await page.locator('[data-test="add-to-cart"]').click();
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r4
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-07-32-045Z.yml)
+  ### Snapshot changes since r3
+  ```diff
+    - generic [ref=e2]:
+      - generic [ref=e5]:
+        - navigation [ref=e10]:
+          - generic [ref=e11]:
+            - menubar "Main menu" [ref=e15]:
+              ...
+  +           - menuitem [ref=e394]:
+  +             - link "cart" [ref=e395] [cursor=pointer]:
+  +               - /url: "#/checkout"
+  +               - generic [ref=e396]: 
+  +               - generic [ref=e397]: "2"
+      - generic [ref=e319]:
+        - generic [ref=e320]:
+          - generic [ref=e329]:
+            - generic [ref=e342]:
+  -           - spinbutton [ref=e345]: "1"
+  +           - spinbutton [ref=e345]: "2"
+            - generic [ref=e348]:
+  -           - button " Add to cart" [ref=e349] [cursor=pointer]:
+  +           - button " Add to cart" [active] [ref=e349] [cursor=pointer]:
+      ...
+  +   - alert [ref=e398]:
+  +     - generic [ref=e399]: Oeps, something went wrong.
+  ```
+[17:07:32 UTC] RESULT of #94
+  ### Result
+  Found 3 matches for /spinbutton|alert|link "cart"/:
+  
+  - generic [ref=e2]:
+    - generic [ref=e5]:
+      - navigation [ref=e10]:
+        - generic [ref=e11]:
+          - menubar "Main menu" [ref=e15]:
+            - menuitem [ref=e22]:
+              - link "Sign in" [ref=e23] [cursor=pointer]:
+                - /url: "#/auth/login"
+            - menuitem [ref=e394]:
+              - link "cart" [ref=e395] [cursor=pointer]:
+                - /url: "#/checkout"
+                - generic [ref=e396]: 
+                - generic [ref=e397]: "2"
+  
+  ----
+  
+  - generic [ref=e2]:
+    - generic [ref=e319]:
+      - generic [ref=e320]:
+        - generic [ref=e329]:
+          - paragraph [ref=e341]: Traditional claw hammer with a polished carbon steel head engineered for driving and removing nails with precision and confidence. The rubber-wrapped handle provides a secure, comfortable grip even in wet, dusty, or cold conditions where bare metal or wood handles would slip. At 500g, it offers the ideal balance between striking power and maneuverability for general carpentry, framing, and construction tasks. The curved claw design allows for smooth nail extraction without gouging or marring wood surfaces, protecting your finished work. The head-to-handle connection uses an epoxy-bonded wedge system that prevents loosening over time. A reliable, no-nonsense tool that professional carpenters and weekend builders alike reach for every day.
+          - generic [ref=e342]:
+            - button "" [ref=e343] [cursor=pointer]
+            - spinbutton [ref=e345]: "2"
+            - button "+" [ref=e346] [cursor=pointer]
+          - generic [ref=e348]:
+            - button " Add to cart" [active] [ref=e349] [cursor=pointer]:
+  
+  ----
+  
+  - generic [ref=e2]:
+    - contentinfo [ref=e75]:
+      ...
+      - paragraph [ref=e99]:
+        ...
+        - link "Unsplash" [ref=e101] [cursor=pointer]:
+          - /url: https://unsplash.com/photos/t5YUoHW6zRo
+        - text: .
+    - alert [ref=e398]:
+      - generic [ref=e399]: Oeps, something went wrong.
+    - button "Open chat" [ref=e103] [cursor=pointer]
+[17:07:32 UTC] RESULT of #93
+  ### Result
+  - [Screenshot of viewport](.playwright-mcp\page-2026-12-26T17-07-32-327Z.png)
+  ### Ran Playwright code
+  ```js
+  // Screenshot viewport and save it as .playwright-mcp\page-2026-12-26T17-07-32-327Z.png
+  await page.screenshot({
+    path: '.playwright-mcp\\page-2026-12-26T17-07-32-327Z.png',
+    scale: 'css',
+    type: 'png'
+  });
+  ```
+  [image]
+  [Image: source: C:\Users\ADMIN\.claude\projects\C--Users-ADMIN-sqa-clean\fe6ef7c9-1890-45e9-b2f6-5f70c5987ae7\tool-results\mcp-plugin_playwright_playwright-blob-1798304852378-v6hcm9.png]
+
+[17:07:35 UTC] CLAUDE:
+The badge shows 2, but an error message also appeared, so TC16 fails. The message disappears after a few seconds, so I'll save the screenshot I already took while it was showing.
+
+
+[17:07:36 UTC] TOOL CALL #95  Bash
+  input: {"command": "cp -n .playwright-mcp/page-2026-12-26T17-07-32-327Z.png TC16_Fail_2026-12-26_zeel_run2.png && ls -l *.png", "description": "Save the captured error screenshot under the required name"}
+
+[17:07:37 UTC] TOOL CALL #96  playwright: browser_close
+  input: {}
+[17:07:37 UTC] RESULT of #95
+  -rw-r--r-- 1 Zeel Parmar 197121 802220 Dec 26 18:05 TC11_Pass_2026-12-26_zeel_run2.png
+  -rw-r--r-- 1 Zeel Parmar 197121 806886 Dec 26 18:06 TC12_Pass_2026-12-26_zeel_run2.png
+  -rw-r--r-- 1 Zeel Parmar 197121 806920 Dec 26 18:06 TC13_Fail_2026-12-26_zeel_run2.png
+  -rw-r--r-- 1 Zeel Parmar 197121 807044 Dec 26 18:06 TC14_Fail_2026-12-26_zeel_run2.png
+  -rw-r--r-- 1 Zeel Parmar 197121 807425 Dec 26 18:07 TC15_Pass_2026-12-26_zeel_run2.png
+  -rw-r--r-- 1 Zeel Parmar 197121 809761 Dec 26 18:07 TC16_Fail_2026-12-26_zeel_run2.png
+[17:07:37 UTC] RESULT of #96
+  ### Result
+  No open tabs. Navigate to a URL to create one.
+  ### Ran Playwright code
+  ```js
+  await browser.close();
+  ```
+
+[17:07:41 UTC] TOOL CALL #97  playwright: browser_navigate
+  input: {"url": "https://with-bugs.practicesoftwaretesting.com/"}
+
+[17:07:42 UTC] TOOL CALL #98  playwright: browser_resize
+  input: {"width": 1400, "height": 900}
+
+[17:07:42 UTC] TOOL CALL #99  playwright: browser_wait_for
+  input: {"text": "Long Nose Pliers"}
+
+[17:07:42 UTC] TOOL CALL #100  playwright: browser_find
+  input: {"regex": "/menuitem|Sign in|cart|Long Nose/"}
+
+[17:07:43 UTC] TOOL CALL #101  playwright: browser_click
+  input: {"element": "Long Nose Pliers card", "target": "[data-test=\"product-4\"]"}
+
+[17:07:44 UTC] TOOL CALL #102  playwright: browser_wait_for
+  input: {"time": 3}
+
+[17:07:44 UTC] TOOL CALL #103  playwright: browser_find
+  input: {"regex": "/heading \"Long Nose|[Oo]ut of stock|spinbutton|button \"\\+|Add to/"}
+
+[17:07:44 UTC] TOOL CALL #104  playwright: browser_take_screenshot
+  input: {"scale": "css"}
+[17:07:45 UTC] RESULT of #97
+  ### Ran Playwright code
+  ```js
+  await page.goto('https://with-bugs.practicesoftwaretesting.com/');
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 1 errors, 0 warnings
+  ### Snapshot r1
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-07-45-373Z.yml)
+  ### Events
+  - New console entries: .playwright-mcp\console-2026-12-26T17-07-45-125Z.log#L1
+[17:07:45 UTC] RESULT of #98
+  ### Ran Playwright code
+  ```js
+  await page.setViewportSize({ width: 1400, height: 900 });
+  ```
+[17:07:46 UTC] RESULT of #99
+  ### Result
+  Waited for Long Nose Pliers
+  ### Ran Playwright code
+  ```js
+  await page.getByText("Long Nose Pliers").first().waitFor({ state: 'visible' });
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r2
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-07-46-370Z.yml)
+  ### Events
+  - New console entries: .playwright-mcp\console-2026-12-26T17-07-45-125Z.log#L2-L4
+[17:07:46 UTC] RESULT of #100
+  ### Result
+  Found 7 matches for /menuitem|Sign in|cart|Long Nose/:
+  
+  - generic [ref=e2]:
+    - generic [ref=e5]:
+      - navigation [ref=e10]:
+        - generic [ref=e11]:
+          - link "Practice Software Testing - Toolshop" [ref=e12] [cursor=pointer]:
+            - /url: ""
+          - menubar "Main menu" [ref=e15]:
+            - menuitem [ref=e16]:
+              - link "Home" [ref=e17] [cursor=pointer]:
+                - /url: "#/contact"
+            - menuitem [ref=e18]:
+              - button "Categories" [ref=e19] [cursor=pointer]
+            - menuitem [ref=e20]:
+              - link "Contakt" [ref=e21] [cursor=pointer]:
+                - /url: "#/contact"
+            - menuitem [ref=e22]:
+              - link "Sign in" [ref=e23] [cursor=pointer]:
+                - /url: "#/auth/login"
+    - generic [ref=e25]:
+      - generic [ref=e26]:
+  
+  ----
+  
+  - generic [ref=e2]:
+    - generic [ref=e25]:
+      - generic [ref=e30]:
+        - generic [ref=e73]:
+          - generic [ref=e172]:
+            - 'link "ECO Bolt Cutters CO₂: A B C D E $48.41" [ref=e201] [cursor=pointer]':
+              ...
+              - generic [ref=e205]:
+                ...
+                - generic "Environmental impact rating (A=lowest, E=highest)" [ref=e207]:
+                  ...
+                  - generic [ref=e211]: D
+                  - generic [ref=e212]: E
+              - generic [ref=e213]: $48.41
+            - 'link "ECO Long Nose Pliers CO₂: A B C D E Out of stock $14.24" [ref=e215] [cursor=pointer]':
+              - /url: "#/product/4"
+              - generic [ref=e216]: ECO
+              - generic [ref=e219]:
+                - heading "Long Nose Pliers" [level=5] [ref=e220]
+                - generic "Environmental impact rating (A=lowest, E=highest)" [ref=e221]:
+                  - text: "CO₂:"
+                  - generic [ref=e222]: A
+[17:07:47 UTC] RESULT of #101
+  ### Ran Playwright code
+  ```js
+  await page.locator('[data-test="product-4"]').click();
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/4
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r3
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-07-47-635Z.yml)
+[17:07:50 UTC] RESULT of #102
+  ### Result
+  Waited for 3 seconds
+  ### Ran Playwright code
+  ```js
+  await new Promise(f => setTimeout(f, 3 * 1000));
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/4
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r3
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-07-50-680Z.yml)
+  ### Snapshot changes since r3
+  - None
+[17:07:50 UTC] RESULT of #103
+  ### Result
+  Found 8 matches for /heading "Long Nose|[Oo]ut of stock|spinbutton|button "\+|Add to/:
+  
+  - generic [ref=e2]:
+    - generic [ref=e319]:
+      - generic [ref=e320]:
+        - figure "Photo by Brett Jordan on Unsplash." [ref=e322]:
+          ...
+          - generic [ref=e326]:
+            ...
+            - link "Unsplash" [ref=e328] [cursor=pointer]:
+              - /url: https://unsplash.com/photos/GamuDTVm02g
+            - text: .
+        - generic [ref=e329]:
+          - heading "Long Nose Pliers" [level=1] [ref=e330]
+          - paragraph [ref=e331]:
+            - generic "category" [ref=e332]: Pliers
+            - generic "brand" [ref=e333]: Brand name 1
+  
+  ----
+  
+  - generic [ref=e2]:
+    - generic [ref=e319]:
+      - generic [ref=e320]:
+        - generic [ref=e329]:
+          - paragraph [ref=e341]: Precision long nose pliers with narrow tapered jaws designed for reaching into tight, confined spaces and bending fine wire with accuracy. Made from chrome vanadium steel with induction-hardened cutting edges that cleanly sever copper, brass, and steel wire without crushing or fraying. The slim jaw profile tapers to a fine point, making these pliers indispensable for electrical terminal work, jewelry making, and intricate mechanical repairs. Bi-component comfort grips minimize hand strain during detailed tasks requiring a steady hand and controlled pressure. The leaf-spring joint returns the handles to the open position automatically, speeding up repetitive tasks. A must-have precision tool trusted by electricians, electronics technicians, and hobbyists worldwide.
+          - generic [ref=e342]:
+            - button "" [disabled]
+            - spinbutton [disabled] [ref=e343]: "1"
+            - button "+" [disabled]
+          - paragraph [ref=e344]: Out of stock
+          - generic [ref=e345]:
+            - button " Add to cart" [disabled]:
+              - generic: 
+              - text: Add to cart
+            - button " Add to favourites" [ref=e346] [cursor=pointer]:
+              - generic [ref=e347]: 
+              - text: Add to favourites
+      - separator [ref=e348]
+      - generic [ref=e349]:
+        - heading "Reltded products" [level=1] [ref=e350]
+[17:07:51 UTC] RESULT of #104
+  ### Result
+  - [Screenshot of viewport](.playwright-mcp\page-2026-12-26T17-07-51-038Z.png)
+  ### Ran Playwright code
+  ```js
+  // Screenshot viewport and save it as .playwright-mcp\page-2026-12-26T17-07-51-038Z.png
+  await page.screenshot({
+    path: '.playwright-mcp\\page-2026-12-26T17-07-51-038Z.png',
+    scale: 'css',
+    type: 'png'
+  });
+  ```
+  [image]
+  [Image: source: C:\Users\ADMIN\.claude\projects\C--Users-ADMIN-sqa-clean\fe6ef7c9-1890-45e9-b2f6-5f70c5987ae7\tool-results\mcp-plugin_playwright_playwright-blob-1798304871086-rsjk68.png]
+
+[17:07:53 UTC] CLAUDE:
+"Out of stock" is shown, and all four controls are greyed out and disabled.
+
+
+[17:07:53 UTC] TOOL CALL #105  playwright: browser_take_screenshot
+  input: {"scale": "css", "filename": "TC17_Pass_2026-12-26_zeel_run2.png"}
+
+[17:07:54 UTC] TOOL CALL #106  playwright: browser_close
+  input: {}
+[17:07:54 UTC] RESULT of #105
+  ### Result
+  - [Screenshot of viewport](./TC17_Pass_2026-12-26_zeel_run2.png)
+  ### Ran Playwright code
+  ```js
+  // Screenshot viewport and save it as ./TC17_Pass_2026-12-26_zeel_run2.png
+  await page.screenshot({
+    path: './TC17_Pass_2026-12-26_zeel_run2.png',
+    scale: 'css',
+    type: 'png'
+  });
+  ```
+[17:07:54 UTC] RESULT of #106
+  ### Result
+  No open tabs. Navigate to a URL to create one.
+  ### Ran Playwright code
+  ```js
+  await browser.close();
+  ```
+
+[17:07:58 UTC] TOOL CALL #107  playwright: browser_navigate
+  input: {"url": "https://with-bugs.practicesoftwaretesting.com/"}
+
+[17:07:59 UTC] TOOL CALL #108  playwright: browser_resize
+  input: {"width": 1400, "height": 900}
+
+[17:07:59 UTC] TOOL CALL #109  playwright: browser_wait_for
+  input: {"text": "Thor Hammer"}
+
+[17:08:00 UTC] TOOL CALL #110  playwright: browser_find
+  input: {"regex": "/menuitem|Sign in|cart/"}
+
+[17:08:00 UTC] TOOL CALL #111  playwright: browser_click
+  input: {"element": "Claw Hammer card", "target": "[data-test=\"product-8\"]"}
+
+[17:08:01 UTC] TOOL CALL #112  playwright: browser_wait_for
+  input: {"text": "Traditional claw hammer"}
+
+[17:08:01 UTC] TOOL CALL #113  playwright: browser_click
+  input: {"element": "Add to favourites button", "target": "[data-test=\"add-to-favorites\"]"}
+
+[17:08:02 UTC] TOOL CALL #114  playwright: browser_take_screenshot
+  input: {"scale": "css"}
+
+[17:08:02 UTC] TOOL CALL #115  playwright: browser_find
+  input: {"regex": "/alert|favourites\"/"}
+[17:08:03 UTC] RESULT of #107
+  ### Ran Playwright code
+  ```js
+  await page.goto('https://with-bugs.practicesoftwaretesting.com/');
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 1 errors, 0 warnings
+  ### Snapshot r1
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-08-03-286Z.yml)
+  ### Events
+  - New console entries: .playwright-mcp\console-2026-12-26T17-08-02-967Z.log#L1
+[17:08:03 UTC] RESULT of #108
+  ### Ran Playwright code
+  ```js
+  await page.setViewportSize({ width: 1400, height: 900 });
+  ```
+[17:08:03 UTC] RESULT of #109
+  ### Result
+  Waited for Thor Hammer
+  ### Ran Playwright code
+  ```js
+  await page.getByText("Thor Hammer").first().waitFor({ state: 'visible' });
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 1 errors, 0 warnings
+  ### Snapshot r2
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-08-03-663Z.yml)
+[17:08:03 UTC] RESULT of #110
+  ### Result
+  Found 5 matches for /menuitem|Sign in|cart/:
+  
+  - generic [ref=e2]:
+    - generic [ref=e5]:
+      - navigation [ref=e10]:
+        - generic [ref=e11]:
+          - link "Practice Software Testing - Toolshop" [ref=e12] [cursor=pointer]:
+            - /url: ""
+          - menubar "Main menu" [ref=e15]:
+            - menuitem [ref=e16]:
+              - link "Home" [ref=e17] [cursor=pointer]:
+                - /url: "#/contact"
+            - menuitem [ref=e18]:
+              - button "Categories" [ref=e19] [cursor=pointer]
+            - menuitem [ref=e20]:
+              - link "Contakt" [ref=e21] [cursor=pointer]:
+                - /url: "#/contact"
+            - menuitem [ref=e22]:
+              - link "Sign in" [ref=e23] [cursor=pointer]:
+                - /url: "#/auth/login"
+    - generic [ref=e25]:
+      - generic [ref=e26]:
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 2 errors, 0 warnings
+[17:08:04 UTC] RESULT of #111
+  ### Ran Playwright code
+  ```js
+  await page.locator('[data-test="product-8"]').click();
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r3
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-08-04-957Z.yml)
+  ### Events
+  - New console entries: .playwright-mcp\console-2026-12-26T17-08-02-967Z.log#L2-L4
+[17:08:05 UTC] RESULT of #112
+  ### Result
+  Waited for Traditional claw hammer
+  ### Ran Playwright code
+  ```js
+  await page.getByText("Traditional claw hammer").first().waitFor({ state: 'visible' });
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r3
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-08-05-013Z.yml)
+  ### Snapshot changes since r3
+  - None
+[17:08:06 UTC] RESULT of #113
+  ### Ran Playwright code
+  ```js
+  await page.locator('[data-test="add-to-favorites"]').click();
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 5 errors, 0 warnings
+  ### Snapshot r4
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-08-06-164Z.yml)
+  ### Snapshot changes since r3
+  ```diff
+    - generic [ref=e2]:
+      - generic [ref=e319]:
+        - generic [ref=e320]:
+          - generic [ref=e329]:
+            - generic [ref=e348]:
+  -           - button " Add to favourites" [ref=e351] [cursor=pointer]:
+  +           - button " Add to favourites" [active] [ref=e351] [cursor=pointer]:
+      ...
+  +   - alert [ref=e394]:
+  +     - generic [ref=e395]: Unauthorized, can not add product to your favorite list.
+  ```
+  ### Events
+  - New console entries: .playwright-mcp\console-2026-12-26T17-08-02-967Z.log#L5
+[17:08:06 UTC] RESULT of #115
+  ### Result
+  Found 2 matches for /alert|favourites"/:
+  
+  - generic [ref=e2]:
+    - generic [ref=e319]:
+      - generic [ref=e320]:
+        - generic [ref=e329]:
+          - generic [ref=e348]:
+            - button " Add to cart" [ref=e349] [cursor=pointer]:
+              - generic [ref=e350]: 
+              - text: Add to cart
+            - button " Add to favourites" [active] [ref=e351] [cursor=pointer]:
+              - generic [ref=e352]: 
+              - text: Add to favourites
+      - separator [ref=e353]
+  
+  ----
+  
+  - generic [ref=e2]:
+    - contentinfo [ref=e75]:
+      ...
+      - paragraph [ref=e99]:
+        ...
+        - link "Unsplash" [ref=e101] [cursor=pointer]:
+          - /url: https://unsplash.com/photos/t5YUoHW6zRo
+        - text: .
+    - alert [ref=e394]:
+      - generic [ref=e395]: Unauthorized, can not add product to your favorite list.
+    - button "Open chat" [ref=e103] [cursor=pointer]
+[17:08:06 UTC] RESULT of #114
+  ### Result
+  - [Screenshot of viewport](.playwright-mcp\page-2026-12-26T17-08-06-467Z.png)
+  ### Ran Playwright code
+  ```js
+  // Screenshot viewport and save it as .playwright-mcp\page-2026-12-26T17-08-06-467Z.png
+  await page.screenshot({
+    path: '.playwright-mcp\\page-2026-12-26T17-08-06-467Z.png',
+    scale: 'css',
+    type: 'png'
+  });
+  ```
+  [image]
+  [Image: source: C:\Users\ADMIN\.claude\projects\C--Users-ADMIN-sqa-clean\fe6ef7c9-1890-45e9-b2f6-5f70c5987ae7\tool-results\mcp-plugin_playwright_playwright-blob-1798304886520-j3hih6.png]
+
+[17:08:09 UTC] CLAUDE:
+The expected message appeared. I'll save that screenshot under the required name.
+
+
+[17:08:09 UTC] TOOL CALL #116  Bash
+  input: {"command": "cp -n .playwright-mcp/page-2026-12-26T17-08-06-467Z.png TC18_Pass_2026-12-26_zeel_run2.png && ls TC18*", "description": "Save the captured message screenshot under the required name"}
+
+[17:08:09 UTC] TOOL CALL #117  playwright: browser_close
+  input: {}
+[17:08:10 UTC] RESULT of #116
+  TC18_Pass_2026-12-26_zeel_run2.png
+[17:08:11 UTC] RESULT of #117
+  ### Result
+  No open tabs. Navigate to a URL to create one.
+  ### Ran Playwright code
+  ```js
+  await browser.close();
+  ```
+
+[17:08:14 UTC] TOOL CALL #118  playwright: browser_navigate
+  input: {"url": "https://with-bugs.practicesoftwaretesting.com/"}
+
+[17:08:15 UTC] TOOL CALL #119  playwright: browser_resize
+  input: {"width": 1400, "height": 900}
+
+[17:08:15 UTC] TOOL CALL #120  playwright: browser_wait_for
+  input: {"text": "Thor Hammer"}
+
+[17:08:16 UTC] TOOL CALL #121  playwright: browser_find
+  input: {"regex": "/menuitem|Sign in|cart/"}
+
+[17:08:16 UTC] TOOL CALL #122  playwright: browser_click
+  input: {"element": "Claw Hammer card", "target": "[data-test=\"product-8\"]"}
+
+[17:08:17 UTC] TOOL CALL #123  playwright: browser_wait_for
+  input: {"text": "Sledgehammer"}
+
+[17:08:17 UTC] TOOL CALL #124  playwright: browser_find
+  input: {"regex": "/generic \"category\"|heading .*level=[15]/"}
+
+[17:08:18 UTC] TOOL CALL #125  playwright: browser_take_screenshot
+  input: {"scale": "css", "fullPage": true}
+[17:08:19 UTC] RESULT of #118
+  ### Ran Playwright code
+  ```js
+  await page.goto('https://with-bugs.practicesoftwaretesting.com/');
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 1 errors, 0 warnings
+  ### Snapshot r1
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-08-19-192Z.yml)
+  ### Events
+  - New console entries: .playwright-mcp\console-2026-12-26T17-08-18-957Z.log#L1
+[17:08:19 UTC] RESULT of #119
+  ### Ran Playwright code
+  ```js
+  await page.setViewportSize({ width: 1400, height: 900 });
+  ```
+[17:08:19 UTC] RESULT of #120
+  ### Result
+  Waited for Thor Hammer
+  ### Ran Playwright code
+  ```js
+  await page.getByText("Thor Hammer").first().waitFor({ state: 'visible' });
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 1 errors, 0 warnings
+  ### Snapshot r2
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-08-19-429Z.yml)
+[17:08:19 UTC] RESULT of #121
+  ### Result
+  Found 5 matches for /menuitem|Sign in|cart/:
+  
+  - generic [ref=e2]:
+    - generic [ref=e5]:
+      - navigation [ref=e10]:
+        - generic [ref=e11]:
+          - link "Practice Software Testing - Toolshop" [ref=e12] [cursor=pointer]:
+            - /url: ""
+          - menubar "Main menu" [ref=e15]:
+            - menuitem [ref=e16]:
+              - link "Home" [ref=e17] [cursor=pointer]:
+                - /url: "#/contact"
+            - menuitem [ref=e18]:
+              - button "Categories" [ref=e19] [cursor=pointer]
+            - menuitem [ref=e20]:
+              - link "Contakt" [ref=e21] [cursor=pointer]:
+                - /url: "#/contact"
+            - menuitem [ref=e22]:
+              - link "Sign in" [ref=e23] [cursor=pointer]:
+                - /url: "#/auth/login"
+    - generic [ref=e25]:
+      - generic [ref=e26]:
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Events
+  - New console entries: .playwright-mcp\console-2026-12-26T17-08-18-957Z.log#L2
+[17:08:20 UTC] RESULT of #122
+  ### Ran Playwright code
+  ```js
+  await page.locator('[data-test="product-8"]').click();
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r3
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-08-20-755Z.yml)
+  ### Events
+  - New console entries: .playwright-mcp\console-2026-12-26T17-08-18-957Z.log#L3-L4
+[17:08:20 UTC] RESULT of #123
+  ### Result
+  Waited for Sledgehammer
+  ### Ran Playwright code
+  ```js
+  await page.getByText("Sledgehammer").first().waitFor({ state: 'visible' });
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r3
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-08-20-827Z.yml)
+  ### Snapshot changes since r3
+  - None
+[17:08:20 UTC] RESULT of #124
+  ### Result
+  Found 9 matches for /generic "category"|heading .*level=[15]/:
+  
+  - generic [ref=e2]:
+    - generic [ref=e319]:
+      - generic [ref=e320]:
+        - figure "Photo by Andrew George on Unsplash." [ref=e322]:
+          ...
+          - generic [ref=e326]:
+            ...
+            - link "Unsplash" [ref=e328] [cursor=pointer]:
+              - /url: https://unsplash.com/photos/YU2mCvXR0wA
+            - text: .
+        - generic [ref=e329]:
+          - heading "Claw Hammer" [level=1] [ref=e330]
+          - paragraph [ref=e331]:
+            - generic "category" [ref=e332]: Hammer
+            - generic "brand" [ref=e333]: Brand name 1
+            - generic "Environmental impact rating (A=lowest, E=highest)" [ref=e334]:
+              - text: "CO₂:"
+  
+  ----
+  
+  - generic [ref=e2]:
+    - generic [ref=e319]:
+      - generic [ref=e320]:
+        - generic [ref=e329]:
+          - generic [ref=e348]:
+            ...
+            - button " Add to favourites" [ref=e351] [cursor=pointer]:
+              ...
+              - text: Add to favourites
+      - separator [ref=e353]
+      - generic [ref=e354]:
+        - heading "Reltded products" [level=1] [ref=e355]
+        - generic [ref=e357]:
+          - link [ref=e358] [cursor=pointer]:
+            - /url: "#/product/6"
+            - generic [ref=e361]:
+              - heading "Claw Hammer with Shock Reduction Grip" [level=5] [ref=e362]
+              - link "More information" [ref=e363]:
+                - /url: "#"
+          - link [ref=e364] [cursor=pointer]:
+            - /url: "#/product/7"
+            - generic [ref=e367]:
+              - heading "Hammer" [level=5] [ref=e368]
+              - link "More information" [ref=e369]:
+                - /url: "#"
+          - link [ref=e370] [cursor=pointer]:
+            - /url: "#/product/9"
+            - generic [ref=e373]:
+              - heading "Thor Hammer" [level=5] [ref=e374]
+              - link "More information" [ref=e375]:
+                - /url: "#"
+          - link [ref=e376] [cursor=pointer]:
+            - /url: "#/product/10"
+            - generic [ref=e379]:
+              - heading "Sledgehammer" [level=5] [ref=e380]
+              - link "More information" [ref=e381]:
+                - /url: "#"
+          - link [ref=e382] [cursor=pointer]:
+            - /url: "#/product/11"
+            - generic [ref=e385]:
+              - heading "Claw Hammer with Fiberglass Handle" [level=5] [ref=e386]
+              - link "More information" [ref=e387]:
+                - /url: "#"
+          - link [ref=e388] [cursor=pointer]:
+            - /url: "#/product/12"
+            - generic [ref=e391]:
+  [... shortened, 161 more characters]
+[17:08:21 UTC] RESULT of #125
+  ### Result
+  - [Screenshot of full page](.playwright-mcp\page-2026-12-26T17-08-21-215Z.png)
+  ### Ran Playwright code
+  ```js
+  // Screenshot full page and save it as .playwright-mcp\page-2026-12-26T17-08-21-215Z.png
+  await page.screenshot({
+    fullPage: true,
+    path: '.playwright-mcp\\page-2026-12-26T17-08-21-215Z.png',
+    scale: 'css',
+    type: 'png'
+  });
+  ```
+  [image]
+  [Image: source: C:\Users\ADMIN\.claude\projects\C--Users-ADMIN-sqa-clean\fe6ef7c9-1890-45e9-b2f6-5f70c5987ae7\tool-results\mcp-plugin_playwright_playwright-blob-1798304901257-e3ts9y.png]
+
+[17:08:25 UTC] CLAUDE:
+Its category is "Hammer", and "Claw Hammer" isn't in its own list. There are six related products, and I'll open each one from this page.
+
+
+[17:08:26 UTC] TOOL CALL #126  playwright: browser_click
+  input: {"element": "Related: Claw Hammer with Shock Reduction Grip", "target": "a[href=\"#/product/6\"]"}
+
+[17:08:27 UTC] TOOL CALL #127  playwright: browser_wait_for
+  input: {"time": 2}
+
+[17:08:27 UTC] TOOL CALL #128  playwright: browser_find
+  input: {"regex": "/generic \"category\"/"}
+
+[17:08:27 UTC] TOOL CALL #129  playwright: browser_take_screenshot
+  input: {"scale": "css"}
+
+[17:08:27 UTC] TOOL CALL #130  playwright: browser_navigate_back
+  input: {}
+
+[17:08:28 UTC] TOOL CALL #131  playwright: browser_wait_for
+  input: {"text": "Traditional claw hammer"}
+
+[17:08:28 UTC] TOOL CALL #132  playwright: browser_click
+  input: {"element": "Related: Hammer", "target": "a[href=\"#/product/7\"]"}
+
+[17:08:29 UTC] TOOL CALL #133  playwright: browser_wait_for
+  input: {"time": 2}
+
+[17:08:29 UTC] TOOL CALL #134  playwright: browser_find
+  input: {"regex": "/generic \"category\"/"}
+
+[17:08:29 UTC] TOOL CALL #135  playwright: browser_take_screenshot
+  input: {"scale": "css"}
+[17:08:31 UTC] RESULT of #126
+  ### Ran Playwright code
+  ```js
+  await page.locator('a[href="#/product/6"]').click();
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/6
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r4
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-08-31-026Z.yml)
+[17:08:33 UTC] RESULT of #127
+  ### Result
+  Waited for 2 seconds
+  ### Ran Playwright code
+  ```js
+  await new Promise(f => setTimeout(f, 2 * 1000));
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/6
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r4
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-08-33-122Z.yml)
+  ### Snapshot changes since r4
+  - None
+[17:08:33 UTC] RESULT of #128
+  ### Result
+  Found 1 match for /generic "category"/:
+  
+  - generic [ref=e2]:
+    - generic [ref=e319]:
+      - generic [ref=e320]:
+        - generic [ref=e329]:
+          - heading "Claw Hammer with Shock Reduction Grip" [level=1] [ref=e396]
+          - paragraph [ref=e331]:
+            - generic "category" [ref=e332]: Hammer
+            - generic "brand" [ref=e333]: Brand name 1
+            - generic "Environmental impact rating (A=lowest, E=highest)" [ref=e334]:
+              - text: "CO₂:"
+[17:08:33 UTC] RESULT of #129
+  ### Result
+  - [Screenshot of viewport](.playwright-mcp\page-2026-12-26T17-08-33-407Z.png)
+  ### Ran Playwright code
+  ```js
+  // Screenshot viewport and save it as .playwright-mcp\page-2026-12-26T17-08-33-407Z.png
+  await page.screenshot({
+    path: '.playwright-mcp\\page-2026-12-26T17-08-33-407Z.png',
+    scale: 'css',
+    type: 'png'
+  });
+  ```
+  [image]
+  [Image: source: C:\Users\ADMIN\.claude\projects\C--Users-ADMIN-sqa-clean\fe6ef7c9-1890-45e9-b2f6-5f70c5987ae7\tool-results\mcp-plugin_playwright_playwright-blob-1798304913457-uu6syw.png]
+[17:08:33 UTC] RESULT of #130
+  ### Ran Playwright code
+  ```js
+  await page.goBack();
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r4
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-08-33-607Z.yml)
+  ### Snapshot changes since r4
+  - None
+[17:08:33 UTC] RESULT of #131
+  ### Result
+  Waited for Traditional claw hammer
+  ### Ran Playwright code
+  ```js
+  await page.getByText("Traditional claw hammer").first().waitFor({ state: 'visible' });
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r5
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-08-33-703Z.yml)
+[17:08:35 UTC] RESULT of #132
+  ### Ran Playwright code
+  ```js
+  await page.locator('a[href="#/product/7"]').click();
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/7
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r6
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-08-35-030Z.yml)
+[17:08:37 UTC] RESULT of #133
+  ### Result
+  Waited for 2 seconds
+  ### Ran Playwright code
+  ```js
+  await new Promise(f => setTimeout(f, 2 * 1000));
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/7
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r6
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-08-37-089Z.yml)
+  ### Snapshot changes since r6
+  - None
+[17:08:37 UTC] RESULT of #134
+  ### Result
+  Found 1 match for /generic "category"/:
+  
+  - generic [ref=e2]:
+    - generic [ref=e319]:
+      - generic [ref=e320]:
+        - generic [ref=e329]:
+          - heading "Hammer" [level=1] [ref=e474]
+          - paragraph [ref=e331]:
+            - generic "category" [ref=e332]: Hammer
+            - generic "brand" [ref=e333]: Brand name 1
+            - generic "Environmental impact rating (A=lowest, E=highest)" [ref=e334]:
+              - text: "CO₂:"
+[17:08:37 UTC] RESULT of #135
+  ### Result
+  - [Screenshot of viewport](.playwright-mcp\page-2026-12-26T17-08-37-411Z.png)
+  ### Ran Playwright code
+  ```js
+  // Screenshot viewport and save it as .playwright-mcp\page-2026-12-26T17-08-37-411Z.png
+  await page.screenshot({
+    path: '.playwright-mcp\\page-2026-12-26T17-08-37-411Z.png',
+    scale: 'css',
+    type: 'png'
+  });
+  ```
+  [image]
+  [Image: source: C:\Users\ADMIN\.claude\projects\C--Users-ADMIN-sqa-clean\fe6ef7c9-1890-45e9-b2f6-5f70c5987ae7\tool-results\mcp-plugin_playwright_playwright-blob-1798304917437-vl56el.png]
+
+[17:08:40 UTC] CLAUDE:
+The first two match their names and category. Next are Thor Hammer and Sledgehammer.
+
+
+[17:08:40 UTC] TOOL CALL #136  playwright: browser_navigate_back
+  input: {}
+
+[17:08:40 UTC] TOOL CALL #137  playwright: browser_wait_for
+  input: {"text": "Traditional claw hammer"}
+
+[17:08:41 UTC] TOOL CALL #138  playwright: browser_click
+  input: {"element": "Related: Thor Hammer", "target": "a[href=\"#/product/9\"]"}
+
+[17:08:41 UTC] TOOL CALL #139  playwright: browser_wait_for
+  input: {"time": 2}
+
+[17:08:42 UTC] TOOL CALL #140  playwright: browser_find
+  input: {"regex": "/generic \"category\"/"}
+
+[17:08:42 UTC] TOOL CALL #141  playwright: browser_take_screenshot
+  input: {"scale": "css"}
+
+[17:08:42 UTC] TOOL CALL #142  playwright: browser_navigate_back
+  input: {}
+
+[17:08:43 UTC] TOOL CALL #143  playwright: browser_wait_for
+  input: {"text": "Traditional claw hammer"}
+
+[17:08:44 UTC] TOOL CALL #144  playwright: browser_click
+  input: {"element": "Related: Sledgehammer", "target": "a[href=\"#/product/10\"]"}
+
+[17:08:44 UTC] TOOL CALL #145  playwright: browser_wait_for
+  input: {"time": 2}
+
+[17:08:44 UTC] TOOL CALL #146  playwright: browser_find
+  input: {"regex": "/generic \"category\"/"}
+
+[17:08:44 UTC] TOOL CALL #147  playwright: browser_take_screenshot
+  input: {"scale": "css"}
+[17:08:45 UTC] RESULT of #136
+  ### Ran Playwright code
+  ```js
+  await page.goBack();
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r6
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-08-45-034Z.yml)
+  ### Snapshot changes since r6
+  - None
+[17:08:45 UTC] RESULT of #137
+  ### Result
+  Waited for Traditional claw hammer
+  ### Ran Playwright code
+  ```js
+  await page.getByText("Traditional claw hammer").first().waitFor({ state: 'visible' });
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r7
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-08-45-374Z.yml)
+[17:08:46 UTC] RESULT of #138
+  ### Ran Playwright code
+  ```js
+  await page.locator('a[href="#/product/9"]').click();
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/9
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r8
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-08-46-638Z.yml)
+[17:08:48 UTC] RESULT of #139
+  ### Result
+  Waited for 2 seconds
+  ### Ran Playwright code
+  ```js
+  await new Promise(f => setTimeout(f, 2 * 1000));
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/9
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r8
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-08-48-717Z.yml)
+  ### Snapshot changes since r8
+  - None
+[17:08:48 UTC] RESULT of #140
+  ### Result
+  Found 1 match for /generic "category"/:
+  
+  - generic [ref=e2]:
+    - generic [ref=e319]:
+      - generic [ref=e320]:
+        - generic [ref=e329]:
+          - heading "Thor Hammer" [level=1] [ref=e552]
+          - paragraph [ref=e331]:
+            - generic "category" [ref=e332]: Hammer
+            - generic "brand" [ref=e333]: Brand name 1
+            - generic "Environmental impact rating (A=lowest, E=highest)" [ref=e334]:
+              - text: "CO₂:"
+[17:08:49 UTC] RESULT of #141
+  ### Result
+  - [Screenshot of viewport](.playwright-mcp\page-2026-12-26T17-08-49-121Z.png)
+  ### Ran Playwright code
+  ```js
+  // Screenshot viewport and save it as .playwright-mcp\page-2026-12-26T17-08-49-121Z.png
+  await page.screenshot({
+    path: '.playwright-mcp\\page-2026-12-26T17-08-49-121Z.png',
+    scale: 'css',
+    type: 'png'
+  });
+  ```
+  [image]
+  [Image: source: C:\Users\ADMIN\.claude\projects\C--Users-ADMIN-sqa-clean\fe6ef7c9-1890-45e9-b2f6-5f70c5987ae7\tool-results\mcp-plugin_playwright_playwright-blob-1798304929152-k5wv0e.png]
+[17:08:49 UTC] RESULT of #142
+  ### Ran Playwright code
+  ```js
+  await page.goBack();
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r8
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-08-49-303Z.yml)
+  ### Snapshot changes since r8
+  - None
+[17:08:49 UTC] RESULT of #143
+  ### Result
+  Waited for Traditional claw hammer
+  ### Ran Playwright code
+  ```js
+  await page.getByText("Traditional claw hammer").first().waitFor({ state: 'visible' });
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r9
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-08-49-399Z.yml)
+[17:08:50 UTC] RESULT of #144
+  ### Ran Playwright code
+  ```js
+  await page.locator('a[href="#/product/10"]').click();
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/10
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r10
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-08-50-653Z.yml)
+[17:08:52 UTC] RESULT of #145
+  ### Result
+  Waited for 2 seconds
+  ### Ran Playwright code
+  ```js
+  await new Promise(f => setTimeout(f, 2 * 1000));
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/10
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r10
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-08-52-729Z.yml)
+  ### Snapshot changes since r10
+  - None
+[17:08:52 UTC] RESULT of #146
+  ### Result
+  Found 1 match for /generic "category"/:
+  
+  - generic [ref=e2]:
+    - generic [ref=e319]:
+      - generic [ref=e320]:
+        - generic [ref=e329]:
+          - heading "Sledgehammer" [level=1] [ref=e630]
+          - paragraph [ref=e331]:
+            - generic "category" [ref=e332]: Hammer
+            - generic "brand" [ref=e333]: Brand name 1
+            - generic "Environmental impact rating (A=lowest, E=highest)" [ref=e334]:
+              - text: "CO₂:"
+[17:08:53 UTC] RESULT of #147
+  ### Result
+  - [Screenshot of viewport](.playwright-mcp\page-2026-12-26T17-08-53-014Z.png)
+  ### Ran Playwright code
+  ```js
+  // Screenshot viewport and save it as .playwright-mcp\page-2026-12-26T17-08-53-014Z.png
+  await page.screenshot({
+    path: '.playwright-mcp\\page-2026-12-26T17-08-53-014Z.png',
+    scale: 'css',
+    type: 'png'
+  });
+  ```
+  [image]
+  [Image: source: C:\Users\ADMIN\.claude\projects\C--Users-ADMIN-sqa-clean\fe6ef7c9-1890-45e9-b2f6-5f70c5987ae7\tool-results\mcp-plugin_playwright_playwright-blob-1798304933053-bq3z0g.png]
+
+[17:08:55 UTC] CLAUDE:
+Both match. Two remain: Claw Hammer with Fiberglass Handle and Court Hammer.
+
+
+[17:08:56 UTC] TOOL CALL #148  playwright: browser_navigate_back
+  input: {}
+
+[17:08:56 UTC] TOOL CALL #149  playwright: browser_wait_for
+  input: {"text": "Traditional claw hammer"}
+
+[17:08:57 UTC] TOOL CALL #150  playwright: browser_click
+  input: {"element": "Related: Claw Hammer with Fiberglass Handle", "target": "a[href=\"#/product/11\"]"}
+
+[17:08:57 UTC] TOOL CALL #151  playwright: browser_wait_for
+  input: {"time": 2}
+
+[17:08:58 UTC] TOOL CALL #152  playwright: browser_find
+  input: {"regex": "/generic \"category\"/"}
+
+[17:08:58 UTC] TOOL CALL #153  playwright: browser_take_screenshot
+  input: {"scale": "css"}
+
+[17:08:58 UTC] TOOL CALL #154  playwright: browser_navigate_back
+  input: {}
+
+[17:08:59 UTC] TOOL CALL #155  playwright: browser_wait_for
+  input: {"text": "Traditional claw hammer"}
+
+[17:08:59 UTC] TOOL CALL #156  playwright: browser_click
+  input: {"element": "Related: Court Hammer", "target": "a[href=\"#/product/12\"]"}
+
+[17:09:00 UTC] TOOL CALL #157  playwright: browser_wait_for
+  input: {"time": 2}
+
+[17:09:00 UTC] TOOL CALL #158  playwright: browser_find
+  input: {"regex": "/generic \"category\"/"}
+
+[17:09:00 UTC] TOOL CALL #159  playwright: browser_take_screenshot
+  input: {"scale": "css"}
+[17:09:00 UTC] RESULT of #148
+  ### Ran Playwright code
+  ```js
+  await page.goBack();
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r10
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-09-00-895Z.yml)
+  ### Snapshot changes since r10
+  - None
+[17:09:01 UTC] RESULT of #149
+  ### Result
+  Waited for Traditional claw hammer
+  ### Ran Playwright code
+  ```js
+  await page.getByText("Traditional claw hammer").first().waitFor({ state: 'visible' });
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r11
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-09-01-212Z.yml)
+[17:09:02 UTC] RESULT of #150
+  ### Ran Playwright code
+  ```js
+  await page.locator('a[href="#/product/11"]').click();
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/11
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r12
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-09-02-437Z.yml)
+[17:09:04 UTC] RESULT of #151
+  ### Result
+  Waited for 2 seconds
+  ### Ran Playwright code
+  ```js
+  await new Promise(f => setTimeout(f, 2 * 1000));
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/11
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r12
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-09-04-494Z.yml)
+  ### Snapshot changes since r12
+  - None
+[17:09:04 UTC] RESULT of #152
+  ### Result
+  Found 1 match for /generic "category"/:
+  
+  - generic [ref=e2]:
+    - generic [ref=e319]:
+      - generic [ref=e320]:
+        - generic [ref=e329]:
+          - heading "Claw Hammer with Fiberglass Handle" [level=1] [ref=e708]
+          - paragraph [ref=e331]:
+            - generic "category" [ref=e332]: Hammer
+            - generic "brand" [ref=e333]: Brand name 1
+            - generic "Environmental impact rating (A=lowest, E=highest)" [ref=e334]:
+              - text: "CO₂:"
+[17:09:05 UTC] RESULT of #153
+  ### Result
+  - [Screenshot of viewport](.playwright-mcp\page-2026-12-26T17-09-04-926Z.png)
+  ### Ran Playwright code
+  ```js
+  // Screenshot viewport and save it as .playwright-mcp\page-2026-12-26T17-09-04-926Z.png
+  await page.screenshot({
+    path: '.playwright-mcp\\page-2026-12-26T17-09-04-926Z.png',
+    scale: 'css',
+    type: 'png'
+  });
+  ```
+  [image]
+  [Image: source: C:\Users\ADMIN\.claude\projects\C--Users-ADMIN-sqa-clean\fe6ef7c9-1890-45e9-b2f6-5f70c5987ae7\tool-results\mcp-plugin_playwright_playwright-blob-1798304944971-j12gdk.png]
+[17:09:05 UTC] RESULT of #154
+  ### Ran Playwright code
+  ```js
+  await page.goBack();
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r12
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-09-05-087Z.yml)
+  ### Snapshot changes since r12
+  - None
+[17:09:05 UTC] RESULT of #155
+  ### Result
+  Waited for Traditional claw hammer
+  ### Ran Playwright code
+  ```js
+  await page.getByText("Traditional claw hammer").first().waitFor({ state: 'visible' });
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r13
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-09-05-206Z.yml)
+[17:09:06 UTC] RESULT of #156
+  ### Ran Playwright code
+  ```js
+  await page.locator('a[href="#/product/12"]').click();
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/12
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r14
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-09-06-412Z.yml)
+[17:09:08 UTC] RESULT of #157
+  ### Result
+  Waited for 2 seconds
+  ### Ran Playwright code
+  ```js
+  await new Promise(f => setTimeout(f, 2 * 1000));
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/12
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r14
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-09-08-480Z.yml)
+  ### Snapshot changes since r14
+  - None
+[17:09:08 UTC] RESULT of #158
+  ### Result
+  Found 1 match for /generic "category"/:
+  
+  - generic [ref=e2]:
+    - generic [ref=e319]:
+      - generic [ref=e320]:
+        - generic [ref=e329]:
+          - heading "Court Hammer" [level=1] [ref=e786]
+          - paragraph [ref=e331]:
+            - generic "category" [ref=e332]: Hammer
+            - generic "brand" [ref=e333]: Brand name 1
+            - generic "Environmental impact rating (A=lowest, E=highest)" [ref=e334]:
+              - text: "CO₂:"
+[17:09:08 UTC] RESULT of #159
+  ### Result
+  - [Screenshot of viewport](.playwright-mcp\page-2026-12-26T17-09-08-755Z.png)
+  ### Ran Playwright code
+  ```js
+  // Screenshot viewport and save it as .playwright-mcp\page-2026-12-26T17-09-08-755Z.png
+  await page.screenshot({
+    path: '.playwright-mcp\\page-2026-12-26T17-09-08-755Z.png',
+    scale: 'css',
+    type: 'png'
+  });
+  ```
+  [image]
+  [Image: source: C:\Users\ADMIN\.claude\projects\C--Users-ADMIN-sqa-clean\fe6ef7c9-1890-45e9-b2f6-5f70c5987ae7\tool-results\mcp-plugin_playwright_playwright-blob-1798304948805-6pd4wn.png]
+
+[17:09:13 UTC] CLAUDE:
+All six open under their own names in the "Hammer" category. I'll save the full-page view of the related list as the evidence.
+
+
+[17:09:14 UTC] TOOL CALL #160  Bash
+  input: {"command": "cp -n .playwright-mcp/page-2026-12-26T17-08-21-215Z.png TC19_Pass_2026-12-26_zeel_run2.png && ls TC19*", "description": "Save the related products screenshot under the required name"}
+
+[17:09:14 UTC] TOOL CALL #161  playwright: browser_close
+  input: {}
+[17:09:14 UTC] RESULT of #160
+  TC19_Pass_2026-12-26_zeel_run2.png
+[17:09:15 UTC] RESULT of #161
+  ### Result
+  No open tabs. Navigate to a URL to create one.
+  ### Ran Playwright code
+  ```js
+  await browser.close();
+  ```
+
+[17:09:19 UTC] TOOL CALL #162  playwright: browser_navigate
+  input: {"url": "https://with-bugs.practicesoftwaretesting.com/"}
+
+[17:09:20 UTC] TOOL CALL #163  playwright: browser_resize
+  input: {"width": 1400, "height": 900}
+
+[17:09:20 UTC] TOOL CALL #164  playwright: browser_wait_for
+  input: {"text": "Thor Hammer"}
+
+[17:09:21 UTC] TOOL CALL #165  playwright: browser_find
+  input: {"regex": "/menuitem|Sign in|cart/"}
+
+[17:09:21 UTC] TOOL CALL #166  playwright: browser_click
+  input: {"element": "Claw Hammer card", "target": "[data-test=\"product-8\"]"}
+
+[17:09:21 UTC] TOOL CALL #167  playwright: browser_wait_for
+  input: {"time": 3}
+
+[17:09:22 UTC] TOOL CALL #168  playwright: browser_find
+  input: {"regex": "/heading|button/"}
+
+[17:09:22 UTC] TOOL CALL #169  playwright: browser_take_screenshot
+  input: {"scale": "css", "filename": "TC20_Fail_2026-12-26_zeel_run2.png"}
+
+[17:09:23 UTC] TOOL CALL #170  Read
+  input: {"file_path": "C:\\Users\\ADMIN\\sqa-clean\\TC20_Fail_2026-12-26_zeel_run2.png"}
+[17:09:24 UTC] RESULT of #162
+  ### Ran Playwright code
+  ```js
+  await page.goto('https://with-bugs.practicesoftwaretesting.com/');
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 1 errors, 0 warnings
+  ### Snapshot r1
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-09-24-280Z.yml)
+  ### Events
+  - New console entries: .playwright-mcp\console-2026-12-26T17-09-24-042Z.log#L1
+[17:09:24 UTC] RESULT of #163
+  ### Ran Playwright code
+  ```js
+  await page.setViewportSize({ width: 1400, height: 900 });
+  ```
+[17:09:24 UTC] RESULT of #164
+  ### Result
+  Waited for Thor Hammer
+  ### Ran Playwright code
+  ```js
+  await page.getByText("Thor Hammer").first().waitFor({ state: 'visible' });
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 3 errors, 0 warnings
+  ### Snapshot r2
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-09-24-581Z.yml)
+  ### Events
+  - New console entries: .playwright-mcp\console-2026-12-26T17-09-24-042Z.log#L2-L3
+[17:09:24 UTC] RESULT of #165
+  ### Result
+  Found 5 matches for /menuitem|Sign in|cart/:
+  
+  - generic [ref=e2]:
+    - generic [ref=e5]:
+      - navigation [ref=e10]:
+        - generic [ref=e11]:
+          - link "Practice Software Testing - Toolshop" [ref=e12] [cursor=pointer]:
+            - /url: ""
+          - menubar "Main menu" [ref=e15]:
+            - menuitem [ref=e16]:
+              - link "Home" [ref=e17] [cursor=pointer]:
+                - /url: "#/contact"
+            - menuitem [ref=e18]:
+              - button "Categories" [ref=e19] [cursor=pointer]
+            - menuitem [ref=e20]:
+              - link "Contakt" [ref=e21] [cursor=pointer]:
+                - /url: "#/contact"
+            - menuitem [ref=e22]:
+              - link "Sign in" [ref=e23] [cursor=pointer]:
+                - /url: "#/auth/login"
+    - generic [ref=e25]:
+      - generic [ref=e26]:
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Events
+  - New console entries: .playwright-mcp\console-2026-12-26T17-09-24-042Z.log#L4
+[17:09:25 UTC] RESULT of #166
+  ### Ran Playwright code
+  ```js
+  await page.locator('[data-test="product-8"]').click();
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r3
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-09-25-910Z.yml)
+[17:09:28 UTC] RESULT of #167
+  ### Result
+  Waited for 3 seconds
+  ### Ran Playwright code
+  ```js
+  await new Promise(f => setTimeout(f, 3 * 1000));
+  ```
+  ### Page
+  - Page URL: https://with-bugs.practicesoftwaretesting.com/#/product/8
+  - Page Title: Practice Software Testing - Toolshop - v5.0 with bugs
+  - Console: 4 errors, 0 warnings
+  ### Snapshot r3
+  - [Snapshot](.playwright-mcp\page-2026-12-26T17-09-28-970Z.yml)
+  ### Snapshot changes since r3
+  - None
+[17:09:29 UTC] RESULT of #168
+  ### Result
+  Found 16 matches for /heading|button/:
+  
+  - generic [ref=e2]:
+    - generic [ref=e5]:
+      - generic [ref=e7]:
+        - generic [ref=e8]: 🐛 Bug Hunting Mode - Find & Report Bugs!
+        - button "Bug Hunting Guide" [ref=e9] [cursor=pointer]
+      - navigation [ref=e10]:
+        - generic [ref=e11]:
+          - link "Practice Software Testing - Toolshop" [ref=e12] [cursor=pointer]:
+  
+  ----
+  
+  - generic [ref=e2]:
+    - generic [ref=e5]:
+      - navigation [ref=e10]:
+        - generic [ref=e11]:
+          - menubar "Main menu" [ref=e15]:
+            - menuitem [ref=e16]:
+              - link "Home" [ref=e17] [cursor=pointer]:
+                - /url: "#/contact"
+            - menuitem [ref=e18]:
+              - button "Categories" [ref=e19] [cursor=pointer]
+            - menuitem [ref=e20]:
+              - link "Contakt" [ref=e21] [cursor=pointer]:
+                - /url: "#/contact"
+  
+  ----
+  
+  - generic [ref=e2]:
+    - generic [ref=e319]:
+      - generic [ref=e320]:
+        - figure "Photo by Andrew George on Unsplash." [ref=e322]:
+          ...
+          - generic [ref=e326]:
+            ...
+            - link "Unsplash" [ref=e328] [cursor=pointer]:
+              - /url: https://unsplash.com/photos/YU2mCvXR0wA
+            - text: .
+        - generic [ref=e329]:
+          - heading "Claw Hammer" [level=1] [ref=e330]
+          - paragraph [ref=e331]:
+            - generic "category" [ref=e332]: Hammer
+            - generic "brand" [ref=e333]: Brand name 1
+  
+  ----
+  
+  - generic [ref=e2]:
+    - generic [ref=e319]:
+      - generic [ref=e320]:
+        - generic [ref=e329]:
+          - generic [ref=e340]: $11.48
+          - paragraph [ref=e341]: Traditional claw hammer with a polished carbon steel head engineered for driving and removing nails with precision and confidence. The rubber-wrapped handle provides a secure, comfortable grip even in wet, dusty, or cold conditions where bare metal or wood handles would slip. At 500g, it offers the ideal balance between striking power and maneuverability for general carpentry, framing, and construction tasks. The curved claw design allows for smooth nail extraction without gouging or marring wood surfaces, protecting your finished work. The head-to-handle connection uses an epoxy-bonded wedge system that prevents loosening over time. A reliable, no-nonsense tool that professional carpenters and weekend builders alike reach for every day.
+          - generic [ref=e342]:
+            - button "" [ref=e343] [cursor=pointer]
+            - spinbutton [ref=e345]: "1"
+            - button "+" [ref=e346] [cursor=po
+  [... shortened, 2246 more characters]
+[17:09:29 UTC] RESULT of #170 (ERROR)
+  File does not exist. Note: your current working directory is C:\Users\ADMIN\sqa-clean.
+[17:09:29 UTC] RESULT of #169
+  ### Result
+  - [Screenshot of viewport](./TC20_Fail_2026-12-26_zeel_run2.png)
+  ### Ran Playwright code
+  ```js
+  // Screenshot viewport and save it as ./TC20_Fail_2026-12-26_zeel_run2.png
+  await page.screenshot({
+    path: './TC20_Fail_2026-12-26_zeel_run2.png',
+    scale: 'css',
+    type: 'png'
+  });
+  ```
+
+[17:09:31 UTC] CLAUDE:
+The heading reads "Reltded products", which already fails TC20. But the tool said the screenshot was saved and I can't find the file, so I'm checking the folder.
+
+
+[17:09:31 UTC] TOOL CALL #171  Bash
+  input: {"command": "ls -la . && find . -name \"*TC20*\"; ls -t .playwright-mcp | head -5", "description": "List screenshots and look for the TC20 file"}
+[17:09:33 UTC] RESULT of #171
+  total 8064
+  drwxr-xr-x 1 Zeel Parmar 197121       0 Dec 26 18:09 .
+  drwxr-xr-x 1 Zeel Parmar 197121       0 Dec 26 18:09 ..
+  drwxr-xr-x 1 Zeel Parmar 197121       0 Dec 26 18:09 .playwright-mcp
+  -rw-r--r-- 1 Zeel Parmar 197121    4989 Dec 23 21:19 PD_P03_used_zeel.md
+  -rw-r--r-- 1 Zeel Parmar 197121  802220 Dec 26 18:05 TC11_Pass_2026-12-26_zeel_run2.png
+  -rw-r--r-- 1 Zeel Parmar 197121  806886 Dec 26 18:06 TC12_Pass_2026-12-26_zeel_run2.png
+  -rw-r--r-- 1 Zeel Parmar 197121  806920 Dec 26 18:06 TC13_Fail_2026-12-26_zeel_run2.png
+  -rw-r--r-- 1 Zeel Parmar 197121  807044 Dec 26 18:06 TC14_Fail_2026-12-26_zeel_run2.png
+  -rw-r--r-- 1 Zeel Parmar 197121  807425 Dec 26 18:07 TC15_Pass_2026-12-26_zeel_run2.png
+  -rw-r--r-- 1 Zeel Parmar 197121  809761 Dec 26 18:07 TC16_Fail_2026-12-26_zeel_run2.png
+  -rw-r--r-- 1 Zeel Parmar 197121  600899 Dec 26 18:07 TC17_Pass_2026-12-26_zeel_run2.png
+  -rw-r--r-- 1 Zeel Parmar 197121  807483 Dec 26 18:08 TC18_Pass_2026-12-26_zeel_run2.png
+  -rw-r--r-- 1 Zeel Parmar 197121 1095996 Dec 26 18:09 TC19_Pass_2026-12-26_zeel_run2.png
+  -rw-r--r-- 1 Zeel Parmar 197121  806886 Dec 26 18:09 TC20_Fail_2026-12-26_zeel_run2.png
+  ./TC20_Fail_2026-12-26_zeel_run2.png
+  page-2026-12-26T17-09-28-970Z.yml
+  page-2026-12-26T17-09-25-910Z.yml
+  console-2026-12-26T17-09-24-042Z.log
+  page-2026-12-26T17-09-24-581Z.yml
+  page-2026-12-26T17-09-24-280Z.yml
+
+[17:09:34 UTC] CLAUDE:
+The file is there; I tried to read it before it had finished saving. I'll check its contents and close the browser.
+
+
+[17:09:35 UTC] TOOL CALL #172  Read
+  input: {"file_path": "C:\\Users\\ADMIN\\sqa-clean\\TC20_Fail_2026-12-26_zeel_run2.png"}
+[17:09:35 UTC] RESULT of #172
+  [image]
+
+[17:09:35 UTC] TOOL CALL #173  Read
+  input: {"file_path": "C:\\Users\\ADMIN\\sqa-clean\\TC16_Fail_2026-12-26_zeel_run2.png"}
+
+[17:09:35 UTC] TOOL CALL #174  playwright: browser_close
+  input: {}
+[17:09:35 UTC] RESULT of #173
+  [image]
+[17:09:36 UTC] RESULT of #174
+  ### Result
+  No open tabs. Navigate to a URL to create one.
+  ### Ran Playwright code
+  ```js
+  await browser.close();
+  ```
+
+[17:09:49 UTC] CLAUDE:
+### TC20 result
+
+| Field | Value |
+|---|---|
+| Test ID | TC20 |
+| Expected Result | All headings and labels are spelled correctly and fully readable. No control covers another. |
+| Actual Result | At 1400 px wide, the related products heading is misspelled "Reltded products". "Add to favourites" covers the right side of "Add to cart", so that label reads only "Add to". |
+| Status | **Fail** |
+| MCP tool calls used | browser_navigate, browser_resize, browser_wait_for, browser_find, browser_click, browser_take_screenshot, browser_close |
+| Screenshot | TC20_Fail_2026-12-26_zeel_run2.png |
+
+---
+
+# Test Execution Report
+
+**Module:** Product Details, https://with-bugs.practicesoftwaretesting.com/ (page title: "v5.0 with bugs")
+**Date:** 2026-12-26
+**Window:** 1400 × 900, new browser session for every test
+
+**Summary:** all 10 tests were executed: **6 Pass, 4 Fail, 0 Blocked**. The last completed test is TC20.
+
+| Test ID | Scenario | Status | Key observation |
+|---|---|---|---|
+| TC11 | Open details from a card | Pass | "Claw Hammer", $11.48 in both places |
+| TC12 | Product information is complete | Pass | All seven items visible |
+| TC13 | Increase quantity | **Fail** | "+" leaves the quantity at 1 |
+| TC14 | Decrease quantity to the minimum | **Fail** | "−" leaves the quantity at 2 |
+| TC15 | Quantity below the minimum | Pass | 0 and −1 both corrected to 1; badge shows 1 |
+| TC16 | Add a quantity to the cart | **Fail** | Badge shows 2, but an error message appears |
+| TC17 | Out-of-stock product | Pass | "Out of stock" shown, all four controls disabled |
+| TC18 | Favourites while signed out | Pass | "Unauthorized, can not add product…" shown |
+| TC19 | Related products in another category | Pass | All six open correctly, all in "Hammer" |
+| TC20 | Labels and layout | **Fail** | Misspelled heading and overlapping buttons |
+
+The screenshots are in `C:\Users\ADMIN\sqa-clean`, named `{TEST_ID}_{status}_2026-12-26_zeel_run2.png`.
+
+## Discrepancies to investigate
+
+**From failed tests**
+1. **"+" button does nothing (TC13).** The quantity stays at 1.
+2. **"−" button does nothing (TC14).** The quantity stays at 2. Because of this, the "stops at 1" rule could not be checked with the button.
+3. **Error message on every add to cart (TC16, also seen in TC15).** "Oeps, something went wrong." appears even though the badge updates. I didn't open the cart to check whether the item was really added.
+4. **Misspelled heading (TC20).** "Reltded products" should be "Related products".
+5. **Overlapping buttons (TC20).** "Add to favourites" covers part of "Add to cart". After "Add to cart" is clicked, the overlap reverses. The same overlap shows on the other product pages I opened.
+
+**Seen along the way, outside the expected results**
+
+6. The menu says "Contakt" instead of "Contact", and the "Home" link points to the contact page address (I didn't click it).
+7. The home page shows "Sorth" and "Serch", the site logo image is broken, and the "Bolt Cutters" name is aligned differently from the other cards.
+8. The browser console logged errors on every page load. I didn't look into them or use them for any result.
+
+## Notes on the evidence
+- **TC15:** the screenshot shows only the −1 part, after the error message had cleared. The tool also entered each value in one go rather than key by key, so a manual check of typing "-1" is worthwhile.
+- **TC16, TC18 and TC19:** these files are copies of Playwright screenshots taken during the test. For TC16 and TC18, that was because the message disappears after a few seconds.
+- **Extra files:** Playwright also left its working files in the `.playwright-mcp` folder. You can delete that folder if you don't need it.
+

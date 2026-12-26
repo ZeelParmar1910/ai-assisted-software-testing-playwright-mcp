@@ -7,7 +7,7 @@
 
 | | Manual homework | AI-assisted project |
 |---|---|---|
-| Date | 21 November 2026 | 21 and 23 December 2026 |
+| Date | 21 November 2026 | 21, 23 and 26 December 2026 |
 | Tester | One student, without AI tools | Claude with Playwright MCP, checked by students |
 | Website | Toolshop v5.0 "with bugs" | The same |
 | Browser | Chrome 158 | Playwright browser window |
@@ -24,7 +24,7 @@ The pass rates should not be compared directly, because the two test suites cont
 | "−" button does nothing | Not tested | **Found (TC14)** |
 | "Add to favourites" covers "Add to cart" | Found (TC09) | Found (TC20) |
 | "Reltded products" | Found (TC09) | Found (TC20) |
-| Error message although the product is added | Seen once, not reproducible (AN-01) | **Found (TC16), seen in 6 of 6 attempts** |
+| Error message although the product is added | Seen once, not reproducible (AN-01) | **Found (TC16), seen in 9 of 9 attempts** |
 | Quantity carried over to the next product | **Found (BUG-14)** | Missed; confirmed only after reading the homework |
 
 Neither method found everything. Together they found six problems.
@@ -60,7 +60,8 @@ Both methods agree that the category filter works. They agree in every case that
 |---|---|---|---|
 | Manual, all modules | 25 | 103 min | about 4 min |
 | Manual, Product Details | 4 | 16 min | 4 min |
-| AI, Product Details | 10 | about 4 min | under 30 s |
+| AI, Product Details, run 1 | 10 | about 4 min | under 30 s |
+| AI, Product Details, run 2 | 10 | 4 min 32 s | under 30 s |
 | AI, Filtering and Sorting | 10 | about 9 min | under 1 min |
 
 These numbers cover execution only. The manual times come from the test log and include writing down results. The AI times leave out setup, writing prompts, reviewing test cases, checking evidence and repeating TC27. The total saving is therefore smaller than the table suggests, and we did not measure it.
@@ -93,8 +94,8 @@ The AI usually read the page correctly. Its main weaknesses were **test design a
 
 - The runs were about a month apart, and the site may have changed.
 - The test suites are not identical.
-- Claude explored Product Details, wrote the tests and ran them in one conversation. It had also seen the Filtering and Sorting results.
-- Most results come from one run each.
+- Claude explored Product Details, wrote the tests and ran them in one conversation. It had also seen the Filtering and Sorting results. A second run in a fresh Claude Code session gave the same 10 results.
+- The Filtering and Sorting tests were run once, except TC27.
 - The website contains planted bugs. Results on a normal website may differ.
 
 ## 8. Conclusion

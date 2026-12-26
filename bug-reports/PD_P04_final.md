@@ -2,7 +2,7 @@
 
 **Raw version:** `bug-reports/PD_P04_raw.md`. **Change:** BUG-PD-05 added after the comparison with the manual homework.
 
-**Prompt:** `prompts/P04-bug-reports.md` · **Written by:** Claude, 2026-12-23 · **Review:** Zeel still has to confirm.
+**Prompt:** `prompts/P04-bug-reports.md`, followed as a guideline and not sent as a separate message · **Written by:** Claude, 2026-12-23 · **Review:** Zeel still has to confirm.
 **Reproduction:** each defect was seen on Claw Hammer in the test run and on Combination Pliers in the earlier exploration.
 
 The four failed tests come from four defects. TC13 and TC14 share one; TC20 revealed two. BUG-PD-05 was not found by TC11–TC20.

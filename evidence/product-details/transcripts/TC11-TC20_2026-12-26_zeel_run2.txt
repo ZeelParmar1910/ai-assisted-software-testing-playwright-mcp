@@ -1,0 +1,195 @@
+The file lists ten test cases, TC11 to TC20, on a public practice site. I'll load the Playwright tools and check that the site loads.
+
+  Called MCP 2 times
+
+I'm opening a fresh browser to check that the site loads, then I'll test that the "Claw Hammer" name and price match between the card and its details page. · summary
+
+  Called plugin:playwright:playwright 6 times
+
+The site is loaded, signed out ("Sign in" is showing), with no cart icon in the menu. The "Claw Hammer" card shows $11.48. Next I'll click the card.
+
+  Called plugin:playwright:playwright 5 times
+
+The name and price match, so TC11 passes. I'll save the evidence under the required file name.
+
+  Searched for 1 pattern, called plugin:playwright:playwright 4 times
+
+TC11 passed: the name and price match on the card and details page. Next I'll write up TC12, which checks that the product details are complete. · summary
+
+  Called plugin:playwright:playwright 9 times
+
+All seven items are visible, with D highlighted as the CO₂ letter.
+
+  Called plugin:playwright:playwright 4 times
+
+TC12 passed: the image, name, category, brand, CO₂ letter D, price and description all show and aren't empty. Next I'll run TC13, checking that the "+" button raises the quantity from 1 to 2. · summary
+
+  Called plugin:playwright:playwright 8 times
+
+Preconditions hold and the quantity is 1. I'll click "+" once.
+
+  Called plugin:playwright:playwright 5 times
+
+The click registered (the button is focused), but the quantity is still 1. TC13 fails.
+
+  Called plugin:playwright:playwright 4 times
+
+The TC13 test failed: clicking "+" once left the quantity at 1 instead of 2, with no message shown. I'm writing up the TC14 decrease-to-minimum case next. · summary
+
+  Called plugin:playwright:playwright 17 times
+
+The quantity was still 2 after both clicks on "−". TC14 fails.
+
+  Called plugin:playwright:playwright 4 times
+
+TC14 failed: the quantity field accepted 2 and stayed at 2 through both "−" clicks, so the expected 1 never appeared. I'm now writing up the TC15 minimum-quantity test, starting with the value 0. · summary
+
+  Called plugin:playwright:playwright 9 times
+
+The field corrected itself from 0 to 1 as soon as I typed. I'll carry on with "Add to cart".
+
+  Called plugin:playwright:playwright 4 times
+
+Part 1 (value 0): the field was corrected to 1, the badge shows 1, and a message reads "Oeps, something went wrong." For part 2 I'll start again from the preconditions and type −1.
+
+  Called plugin:playwright:playwright 14 times
+
+Both −1 and 1 now give the same result: the field is corrected to 1 and the badge shows 1, so TC15 passes by its own criteria. The error toast isn't covered by those criteria, so I'm logging it as a discrepancy while I wait for it to clear. · summary
+
+  Read 1 file, called plugin:playwright:playwright 6 times
+
+TC15 passed, though the "Oeps, something went wrong." error showed after Add to cart in both runs and is logged as a discrepancy. I'm moving on to TC16 next, which adds a quantity of 2 to the cart. · summary
+
+  Called plugin:playwright:playwright 10 times
+
+The badge shows 2, but an error message also appeared, so TC16 fails. The message disappears after a few seconds, so I'll save the screenshot I already took while it was showing.
+
+  Called plugin:playwright:playwright 3 times, ran 1 shell command
+
+The TC16 result is a Fail: the cart badge shows 2, but a red "Oeps, something went wrong." error appeared. TC17 (out-of-stock product) is next, where I'll check that "Out of stock" shows and the four controls are disabled. · summary
+
+  Called plugin:playwright:playwright 9 times
+
+"Out of stock" is shown, and all four controls are greyed out and disabled.
+
+  Called plugin:playwright:playwright 4 times
+
+Test TC17 passed: "Out of stock" shows in red and all four controls are disabled. TC18 is next, checking that favourites are refused while signed out. · summary
+
+  Called plugin:playwright:playwright 9 times
+
+The expected message appeared. I'll save that screenshot under the required name.
+
+  Called plugin:playwright:playwright 3 times, ran 1 shell command
+
+TC18 passed: the app showed the "Unauthorized, can not add product to your favorite list." message. Next I'll check TC19, which covers related products in another category. · summary
+
+  Called plugin:playwright:playwright 9 times
+
+Its category is "Hammer", and "Claw Hammer" isn't in its own list. There are six related products, and I'll open each one from this page.
+
+  Called plugin:playwright:playwright 11 times
+
+The first two match their names and category. Next are Thor Hammer and Sledgehammer.
+
+  Called plugin:playwright:playwright 13 times
+
+Both match. Two remain: Claw Hammer with Fiberglass Handle and Court Hammer.
+
+  Called plugin:playwright:playwright 12 times
+
+All six open under their own names in the "Hammer" category. I'll save the full-page view of the related list as the evidence.
+
+  Called plugin:playwright:playwright 3 times, ran 1 shell command
+
+TC19 passed: all six related products opened under their own names with category "Hammer." Next I'll check TC20's labels and whether any controls overlap in the 1400 px window. · summary
+
+  Read 1 file, called plugin:playwright:playwright 8 times · 1 failed
+
+The heading reads "Reltded products", which already fails TC20. But the tool said the screenshot was saved and I can't find the file, so I'm checking the folder.
+
+  Read 1 file, listed 1 directory
+
+The file is there; I tried to read it before it had finished saving. I'll check its contents and close the browser.
+
+  Read 2 files, called plugin:playwright:playwright
+
+TC20 result
+
+┌────────────────┬─────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│     Field      │                                                    Value                                                    │
+├────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Test ID        │ TC20                                                                                                        │
+├────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Expected       │ All headings and labels are spelled correctly and fully readable. No control covers another.                │
+│ Result         │                                                                                                             │
+├────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Actual Result  │ At 1400 px wide, the related products heading is misspelled "Reltded products". "Add to favourites" covers  │
+│                │ the right side of "Add to cart", so that label reads only "Add to".                                         │
+├────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Status         │ Fail                                                                                                        │
+├────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ MCP tool calls │ browser_navigate, browser_resize, browser_wait_for, browser_find, browser_click, browser_take_screenshot,   │
+│  used          │ browser_close                                                                                               │
+├────────────────┼─────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Screenshot     │ TC20_Fail_2026-12-26_zeel_run2.png                                                                          │
+└────────────────┴─────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+---
+
+Test Execution Report
+
+Module: Product Details, https://with-bugs.practicesoftwaretesting.com/ (page title: "v5.0 with bugs")
+Date: 2026-12-26
+Window: 1400 × 900, new browser session for every test
+
+Summary: all 10 tests were executed: 6 Pass, 4 Fail, 0 Blocked. The last completed test is TC20.
+
+┌─────────┬──────────────────────────────────────┬────────┬──────────────────────────────────────────────────┐
+│ Test ID │               Scenario               │ Status │                 Key observation                  │
+├─────────┼──────────────────────────────────────┼────────┼──────────────────────────────────────────────────┤
+│ TC11    │ Open details from a card             │ Pass   │ "Claw Hammer", $11.48 in both places             │
+├─────────┼──────────────────────────────────────┼────────┼──────────────────────────────────────────────────┤
+│ TC12    │ Product information is complete      │ Pass   │ All seven items visible                          │
+├─────────┼──────────────────────────────────────┼────────┼──────────────────────────────────────────────────┤
+│ TC13    │ Increase quantity                    │ Fail   │ "+" leaves the quantity at 1                     │
+├─────────┼──────────────────────────────────────┼────────┼──────────────────────────────────────────────────┤
+│ TC14    │ Decrease quantity to the minimum     │ Fail   │ "−" leaves the quantity at 2                     │
+├─────────┼──────────────────────────────────────┼────────┼──────────────────────────────────────────────────┤
+│ TC15    │ Quantity below the minimum           │ Pass   │ 0 and −1 both corrected to 1; badge shows 1      │
+├─────────┼──────────────────────────────────────┼────────┼──────────────────────────────────────────────────┤
+│ TC16    │ Add a quantity to the cart           │ Fail   │ Badge shows 2, but an error message appears      │
+├─────────┼──────────────────────────────────────┼────────┼──────────────────────────────────────────────────┤
+│ TC17    │ Out-of-stock product                 │ Pass   │ "Out of stock" shown, all four controls disabled │
+├─────────┼──────────────────────────────────────┼────────┼──────────────────────────────────────────────────┤
+│ TC18    │ Favourites while signed out          │ Pass   │ "Unauthorized, can not add product…" shown       │
+├─────────┼──────────────────────────────────────┼────────┼──────────────────────────────────────────────────┤
+│ TC19    │ Related products in another category │ Pass   │ All six open correctly, all in "Hammer"          │
+├─────────┼──────────────────────────────────────┼────────┼──────────────────────────────────────────────────┤
+│ TC20    │ Labels and layout                    │ Fail   │ Misspelled heading and overlapping buttons       │
+└─────────┴──────────────────────────────────────┴────────┴──────────────────────────────────────────────────┘
+
+The screenshots are in C:\Users\ADMIN\sqa-clean, named {TEST_ID}_{status}_2026-12-26_zeel_run2.png.
+
+Discrepancies to investigate
+
+From failed tests
+1. "+" button does nothing (TC13). The quantity stays at 1.
+2. "−" button does nothing (TC14). The quantity stays at 2. Because of this, the "stops at 1" rule could not be checked with the button.
+3. Error message on every add to cart (TC16, also seen in TC15). "Oeps, something went wrong." appears even though the badge updates. I didn't open the cart to check whether the item was really added.
+4. Misspelled heading (TC20). "Reltded products" should be "Related products".
+5. Overlapping buttons (TC20). "Add to favourites" covers part of "Add to cart". After "Add to cart" is clicked, the overlap reverses. The same overlap shows on the other product pages I opened.
+
+Seen along the way, outside the expected results
+
+6. The menu says "Contakt" instead of "Contact", and the "Home" link points to the contact page address (I didn't click it).
+7. The home page shows "Sorth" and "Serch", the site logo image is broken, and the "Bolt Cutters" name is aligned differently from the other cards.
+8. The browser console logged errors on every page load. I didn't look into them or use them for any result.
+
+Notes on the evidence
+
+- TC15: the screenshot shows only the −1 part, after the error message had cleared. The tool also entered each value in one go rather than key by key, so a manual check of typing "-1" is worthwhile.
+- TC16, TC18 and TC19: these files are copies of Playwright screenshots taken during the test. For TC16 and TC18, that was because the message disappears after a few seconds.
+- Extra files: Playwright also left its working files in the .playwright-mcp folder. You can delete that folder if you don't need it.
+
+Worked for 4m 32s · done 6:09 PM
